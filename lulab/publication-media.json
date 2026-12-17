@@ -1,0 +1,144 @@
+{
+  "10.1126/sciadv.aea3097": {
+    "featured": true,
+    "image": "papers/24.webp",
+    "license": "by",
+    "version": "4.0"
+  },
+  "10.1038/s41467-025-63123-9": {
+    "featured": true,
+    "image": "fig1.png",
+    "license": "by",
+    "version": "4.0"
+  },
+  "10.1038/s41467-025-61352-6": {
+    "featured": true,
+    "image": "papers/26.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1038/s41467-025-57353-0": {
+    "featured": true,
+    "image": "papers/25.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1039/d5ee03350k": {
+    "featured": true,
+    "image": "papers/27.webp",
+    "license": "by-nc",
+    "version": "3.0"
+  },
+  "10.1016/j.matt.2025.102254": {
+    "featured": true,
+    "image": "papers/28.webp"
+  },
+  "10.1002/adfm.202309913": {
+    "featured": true,
+    "topic": [
+      "纳滤膜",
+      "Nanofiltration"
+    ]
+  },
+  "10.1002/adfm.202306914": {
+    "featured": true,
+    "topic": [
+      "水凝胶黏合剂",
+      "Hydrogel adhesives"
+    ]
+  },
+  "10.1016/j.seppur.2026.140906": {
+    "image": "papers/16.webp",
+    "abstract": true,
+    "online": true
+  },
+  "10.1016/j.seppur.2026.137561": {
+    "image": "papers/21.webp",
+    "abstract": true
+  },
+  "10.1002/adfm.76060": {
+    "topic": [
+      "智能调光窗",
+      "Smart windows"
+    ]
+  },
+  "10.1007/s40843-025-3868-y": {
+    "image": "papers/18.webp"
+  },
+  "10.1002/adfm.202416768": {
+    "image": "papers/20.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1038/s41467-025-67678-5": {
+    "image": "papers/19.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1002/advs.202512250": {
+    "image": "papers/31.webp",
+    "license": "by",
+    "version": "4.0"
+  },
+  "10.1002/adma.202513926": {
+    "image": "papers/34.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1002/advs.202510323": {
+    "image": "papers/35.webp",
+    "license": "by",
+    "version": "4.0"
+  },
+  "10.1016/j.memsci.2025.124508": {
+    "image": "papers/30.webp",
+    "abstract": true
+  },
+  "10.1126/sciadv.adv6646": {
+    "image": "papers/33.webp",
+    "license": "by-nc",
+    "version": "4.0"
+  },
+  "10.1021/acs.nanolett.5c00651": {
+    "image": "papers/32.webp",
+    "license": "by",
+    "version": "4.0"
+  },
+  "10.1038/s41467-024-53304-3": {
+    "image": "papers/37.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1038/s41467-024-51505-4": {
+    "image": "papers/29.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1073/pnas.2303466120": {
+    "image": "papers/39.webp",
+    "license": "by-nc-nd",
+    "version": "4.0"
+  },
+  "10.1021/acsami.3c07295": {
+    "image": "papers/40.webp",
+    "manuscript": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/242125806/175802547.pdf"
+  },
+  "10.1002/adma.202106410": {
+    "image": "papers/41.webp",
+    "manuscript": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/114516866/Shuang_AM_Author.pdf"
+  },
+  "10.1016/j.cej.2020.124834": {
+    "image": "papers/42.webp",
+    "abstract": true
+  },
+  "10.1002/ange.201805206": {
+    "topic": [
+      "自修复硅氧烷",
+      "Self-healing siloxanes"
+    ]
+  },
+  "10.1039/c7ta02031g": {
+    "image": "papers/44.webp",
+    "manuscript": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/20109796/41_13986682_Condensing_Assisted_Micro_patterning.pdf"
+  }
+}

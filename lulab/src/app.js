@@ -14,12 +14,38 @@ function refresh(){
  if($('#query')){$('#query').placeholder=en?'Title, author or journal':'搜索论文题目、作者或期刊';$('#year').options[0].text=en?'All years':'全部年份'}
  menu(false)
 }
-refresh();window.addEventListener('hashchange',()=>{refresh();scrollTo(0,0)});
+refresh();window.addEventListener('hashchange',()=>{if(!['#featured','#archive'].includes(location.hash)){refresh();scrollTo(0,0)}});
 $('#nav').onclick=()=>menu(false);
 $('#lang').onclick=()=>{root.lang=root.lang==='en'?'zh':'en';try{localStorage.setItem('lu-lang',root.lang)}catch{}refresh()};
 if($('#query')){
- function filter(){let n=0;all('[data-page="publications"] [data-year]').forEach(p=>{p.hidden=!!(($('#year').value&&p.dataset.year!==$('#year').value)||!p.textContent.toLowerCase().includes($('#query').value.trim().toLowerCase()));if(!p.hidden)n++});$('output').textContent=n;$('#empty').hidden=n>0}
+ const entries=all('.pub-entry')
+ function filter(){
+  const q=$('#query').value.toLowerCase().trim(), y=$('#year').value
+  let n=0
+  for (const p of entries){
+   p.hidden=!!((y&&p.dataset.year!==y)||!p.textContent.toLowerCase().includes(q))
+   if(!p.hidden)n++
+  }
+  for(const group of all('.pub-year,.pub-group')) group.hidden=!group.querySelector('.pub-entry:not([hidden])')
+  all('.pub-jump a').forEach(a=>{
+   const count=$(a.hash).querySelectorAll('.pub-entry:not([hidden])').length
+   a.hidden=!count
+   a.querySelector('small').textContent=count
+  })
+  $('output').textContent=n
+  $('#empty').hidden=n>0
+ }
  $('#query').oninput=$('#year').onchange=filter
+ filter()
+ const viewer=$('#pub-view')
+ all('.pub-zoom').forEach(btn=>btn.onclick=()=>{
+   const source=btn.querySelector('img'), img=viewer.querySelector('img')
+   img.src=source.src
+   img.alt=source.alt
+   viewer.querySelector('p').textContent=source.alt
+   viewer.showModal()
+ })
+ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
 }
-all('.zoom').forEach(b=>b.onclick=()=>{$('dialog img').src=b.querySelector('img').src;$('dialog').showModal()});
-if($('.close'))$('.close').onclick=()=>$('dialog').close();
+all('.zoom').forEach(b=>b.onclick=()=>{$('[data-page="gallery"] dialog img').src=b.querySelector('img').src;$('[data-page="gallery"] dialog').showModal()});
+if($('.close'))$('.close').onclick=()=>$('[data-page="gallery"] dialog').close();

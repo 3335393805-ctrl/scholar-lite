@@ -19,6 +19,51 @@ const heading=(z,e,id)=>`<div class="heading"><h2>${B(z,e)}</h2>${id?link('@'+id
 const join=`<section class="tint"><h2>${B('加入卢刚课题组','Join Lu Lab')}</h2><p>${B('招收博士生、硕士生、本科生及访问学生，长期招聘研究助理教授、博士后和研究助理。','We welcome PhD, master’s, undergraduate and visiting students, research assistant professors, postdoctoral researchers and research assistants.')}</p>${link('@join','了解招生、招聘与申请方式','Positions and applications')}</section>`
 const timeline=rows=>rows.map(([t,z,e])=>`<div class="item"><time>${t}</time><div>${B(z,e)}</div></div>`).join('')
 
+// DOI metadata follows the PI's CV, independent of the order of BibTeX entries.
+const catalog=json('publication-media.json')
+const positions=Object.keys(catalog)
+const records=list.map(p=>{
+  const key=p.doi?.trim().toLowerCase()
+  return {...p,...catalog[key],rank:catalog[key]?positions.indexOf(key):-1}
+})
+const highlights=records.filter(p=>p.featured).sort((a,b)=>a.rank-b.rank)
+const archive=records.filter(p=>!p.featured).sort((a,b)=>b.year-a.year||a.rank-b.rank)
+const years=arr=>[...new Set(arr.map(p=>p.year))]
+function publication(p){
+  const doi='https://doi.org/'+p.doi
+  const title=p.title.replaceAll('‐','-')
+  const authors=(p.author||'').split(' and ').map(a=>a.split(', ').reverse().join(' ')).map(a=>a==='Gang Lu'?'<strong>Gang Lu</strong>':a).join(', ')
+  const label=p.abstract?B('图文摘要','Graphical abstract'):B('图 1','Fig. 1')
+  const credit=p.license?`<a href="https://creativecommons.org/licenses/${p.license}/${p.version}/" target="_blank" rel="noopener">CC ${p.license.toUpperCase()} ${p.version}</a>`:p.manuscript?`<a href="${p.manuscript}" target="_blank" rel="noopener">${B('作者稿','Manuscript')}</a>`:''
+  const cover=p.image?`<button class="pub-zoom" aria-label="放大 / Enlarge · ${title}"><img loading="lazy" src="${p.image}" alt="${p.abstract?'Graphical abstract':'Figure 1'} · ${title}"><span aria-hidden="true">⤢</span></button>`:`<a class="pub-topic" href="${p.doi?doi:'#'}" target="_blank" rel="noopener"><span>${p.year}　/　${p.volume||''}</span><b>${p.topic?T(p.topic):p.journal}</b><i></i></a>`
+  return `<article class="pub-entry" data-year="${p.year}" data-doi="${p.doi||''}">
+    <div class="pub-visual">${cover}</div>
+    <div class="pub-body">
+      <div class="pub-meta"><b>${p.journal}</b>　${p.year}${p.online?B(' 在线发表',' online'):''} · ${p.volume||''}${p.pages?', '+p.pages.replace('-','–'):''}</div>
+      <h3>${p.doi?`<a href="${doi}" target="_blank" rel="noopener">${title} <span>↗</span></a>`:title}</h3>
+      <div class="pub-authors">${authors}</div>
+      <div class="pub-source">${p.doi?`<a href="${doi}" target="_blank" rel="noopener">DOI　${p.doi}</a>`:''}${p.image?`<span>·</span>${label} ${credit}`:''}</div>
+    </div>
+  </article>`
+}
+const pubPage=`<section class="pub-page">
+  <div class="pub-bar">
+    <div class="pub-jump"><a href="#featured">${B('代表作','Selected papers')} <small>${highlights.length}</small></a><a href="#archive">${B('其他论文','Other papers')} <small>${archive.length}</small> ↓</a></div>
+    <div class="tools"><input type="search" id="query" aria-label="搜索论文 Search papers"><select id="year" aria-label="年份 Year"><option value="">全部年份 / All years</option>${years(records).map(y=>'<option>'+y+'</option>').join('')}</select><output aria-live="polite">${records.length}</output></div>
+  </div>
+  <p id="empty" hidden>${B('没有匹配的论文，请更换关键词或年份。','No matches. Try a different keyword or year.')}</p>
+  <div class="pub-group" id="featured">
+    <h2>${B('代表作','Selected publications')}</h2>
+    ${highlights.map(publication).join('')}
+  </div>
+  <div class="pub-group" id="archive">
+    <h2>${B('其他论文','Other publications')}</h2>
+    ${years(archive).map(y=>`<div class="pub-year"><h3>${y}</h3><div>${archive.filter(p=>p.year===y).map(publication).join('')}</div></div>`).join('')}
+  </div>
+  <dialog id="pub-view"><form method="dialog"><button aria-label="关闭 Close">${B('关闭','Close')} ×</button></form><img alt=""><p></p></dialog>
+  ${heading('科研项目','Research project')}<p>${project}</p>${link(fund,'深圳市自然科学基金面上项目 · 2026','Shenzhen Natural Science Foundation · 2026')}<p>${link(profile,'专利与荣誉 · 学院主页','Patents and honors · Faculty profile')}</p>
+</section>`
+
 const blocks={
 home:read('src/home.html')+`<section><div class="summary">${B("卢刚课题组隶属深圳理工大学生物医学工程学院。我们研究超分子网络在水、应力和复杂生理环境中如何重组，以及这种重组怎样影响材料的界面黏附和分子输运。","Based in the Faculty of Biomedical Engineering at Shenzhen University of Advanced Technology, Lu Lab studies how water, stress and physiological environments reshape supramolecular networks and influence adhesion and molecular transport.")}</div>${heading('研究方向','Research','research')}${two}${heading('新闻动态','News','news')}${news}</section>`+join,
 pi:`<section>
@@ -39,7 +84,7 @@ pi:`<section>
 ${heading('代表论文','Selected papers','publications')}${papers(selectedPapers,true)}</section>`,
 team:`<section><em>LU LAB</em><h2>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</h2>${link('@pi','课题组负责人 · 卢刚','Group leader · Gang Lu')}<div class="cols">${json('team.json').map(m=>`<article>${m.photo?'<img class="avatar" alt="" src="'+esc(m.photo)+'">':''}<h3>${T(m.name)}</h3>${T(m.role)}<p>${T(m.research)}</p></article>`).join('')}</div></section>`+join,
 research:`<section>${two}<div class="cols"><article><h3>${B('口腔环境中的黏附与自修复','Adhesion and self-repair in the mouth')}</h3><p>${B('通过调节可逆交联点的数量和寿命，研究水凝胶对组织形变的适应性。评价材料在湿态下的黏附、自愈合与主动抗菌性能，同时考察降解产物的安全性及免疫反应。','We vary the density and lifetime of reversible crosslinks to study how gels follow tissue deformation. We examine wet adhesion, self-healing and antibacterial activity alongside degradation safety and immune response.')}</p>${link('https://doi.org/10.1126/sciadv.aea3097','延伸阅读 · 限域水合与水下黏附','Read about confined hydration')}</article><article><h3>${B('从医疗分离到水与能源','From medical devices to water and energy')}</h3><p>${B('面向血液透析与体外膜肺氧合（ECMO），研究膜与血液接触时的抗污染和传质性能。面向水净化、环境修复与能源转换，研究亚纳米通道如何筛分溶质并调控离子传导。','We study fouling and mass transfer in membranes for hemodialysis and extracorporeal membrane oxygenation (ECMO). We also investigate solute sieving and ion transport in subnanometer channels for water treatment, remediation and energy conversion.')}</p>${link('https://doi.org/10.1038/s41467-025-61352-6','延伸阅读 · 反渗透脱盐膜','Read about reverse osmosis')}</article></div></section>`,
-publications:`<section><div class="tools"><input type="search" id="query" aria-label="搜索论文 Search papers"><select id="year" aria-label="年份 Year"><option value="">全部年份 / All years</option>${[...new Set(list.map(p=>p.year))].map(y=>'<option>'+y+'</option>').join('')}</select><output aria-live="polite">${list.length}</output></div><p id="empty" hidden>${B('没有匹配的论文，请更换关键词或年份。','No matching papers. Try a different keyword or year.')}</p>${papers(list)}${heading('科研项目','Research project')}<p>${project}</p>${link(fund,'深圳市自然科学基金面上项目 · 2026','Shenzhen Natural Science Foundation · 2026')}<p>${link(profile,'专利与荣誉 · 学院主页','Patents and honors · Faculty profile')}</p></section>`,
+publications:pubPage,
 news:`<section>${news}</section>`,
 gallery:`<section>${json('gallery.json').map(m=>`<figure><img src="${esc(m.photo)}" alt="${esc(m.caption[0])}"><figcaption>${T(m.caption)}</figcaption></figure>`).join('')}<em>RESEARCH GALLERY</em><h2>${B('科研影像','Research in images')}</h2><div class="cols">${[1,3].map((n,i)=>`<figure><button class="zoom" aria-label="放大 Figure ${n}"><img src="fig${n}.png" alt="Figure ${n}"></button><figcaption>Fig. ${n}　${i?B('剪切速率与微观结构','Shear rate and microstructure'):B('超分子低聚物的设计与组装','Oligomer design and assembly')}　⤢</figcaption></figure>`).join('')}</div><p>${link('https://doi.org/10.1038/s41467-025-63123-9','卢刚等','Gang Lu et al.')} · Nature Communications 16, 7754 (2025) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><dialog><button class="close">${B('关闭','Close')} ×</button><img alt="Research figure"></dialog></section>`,
 join:`<section class="recruit">
@@ -65,7 +110,7 @@ export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
 const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
 const mark=read('public/mark.svg')
-const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${page==='pi'||preview?`
+const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${page==='publications'||preview?read('src/publications.css'):''}${page==='pi'||preview?`
 .profile img{height:auto}
 .bio h2{margin:6px 0 10px}
 .bio p{margin:10px 0}
@@ -83,5 +128,5 @@ ${body}
 <footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>
 <script>${read('src/app.js')}
 if(document.querySelector('canvas')){${read('src/motion.js')}}</script></body></html>`
-return html.replace(/href="@([a-z]+)"/g,(_,id)=>'href="'+(preview?'#'+id:id==='home'?'/':'/'+id+'/')+'"').replace(/src="([^"]+)"/g,(_,file)=>'src="'+(preview?'data:image/'+(file.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync('public/'+file).toString('base64'):'/'+file)+'"')
+return html.replace(/href="@([a-z]+)"/g,(_,id)=>'href="'+(preview?'#'+id:id==='home'?'/':'/'+id+'/')+'"').replace(/src="([^"]+)"/g,(_,file)=>'src="'+(preview?'data:image/'+(file.endsWith('webp')?'webp':file.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync('public/'+file).toString('base64'):'/'+file)+'"')
 }
