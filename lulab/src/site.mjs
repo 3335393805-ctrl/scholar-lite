@@ -33,9 +33,9 @@ function publication(p){
   const doi='https://doi.org/'+p.doi
   const title=p.title.replaceAll('‐','-')
   const authors=(p.author||'').split(' and ').map(a=>a.split(', ').reverse().join(' ')).map(a=>a==='Gang Lu'?'<strong>Gang Lu</strong>':a).join(', ')
-  const label=p.abstract?B('图文摘要','Graphical abstract'):B('图 1','Fig. 1')
+  const label=p.scheme?B('示意图 1','Scheme 1'):p.abstract?B('图文摘要','Graphical abstract'):B('图 1','Fig. 1')
   const credit=p.license?`<a href="https://creativecommons.org/licenses/${p.license}/${p.version}/" target="_blank" rel="noopener">CC ${p.license.toUpperCase()} ${p.version}</a>`:p.manuscript?`<a href="${p.manuscript}" target="_blank" rel="noopener">${B('作者稿','Manuscript')}</a>`:''
-  const cover=p.image?`<button class="pub-zoom" aria-label="放大 / Enlarge · ${title}"><img loading="lazy" src="${p.image}" alt="${p.abstract?'Graphical abstract':'Figure 1'} · ${title}"><span aria-hidden="true">⤢</span></button>`:`<a class="pub-topic" href="${p.doi?doi:'#'}" target="_blank" rel="noopener"><span>${p.year}　/　${p.volume||''}</span><b>${p.topic?T(p.topic):p.journal}</b><i></i></a>`
+  const cover=p.image?`<button class="pub-zoom" aria-label="放大 / Enlarge · ${title}"><img loading="lazy" src="${p.image}" alt="${p.scheme?'Scheme 1':p.abstract?'Graphical abstract':'Figure 1'} · ${title}"><span aria-hidden="true">⤢</span></button>`:`<a class="pub-topic" href="${p.doi?doi:'#'}" target="_blank" rel="noopener"><span>${p.year}　/　${p.volume||''}</span><b>${p.topic?T(p.topic):p.journal}</b><i></i></a>`
   return `<article class="pub-entry" data-year="${p.year}" data-doi="${p.doi||''}">
     <div class="pub-visual">${cover}</div>
     <div class="pub-body">
