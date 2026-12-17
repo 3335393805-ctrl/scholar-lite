@@ -1,0 +1,8 @@
+---
+import { pages, render } from '../site.mjs';
+export function getStaticPaths() {
+  return pages.map(([id])=>({params:{page:id==='home'?undefined:id}}));
+}
+const html=render(Astro.params.page || 'home');
+---
+<Fragment set:html={html} />
