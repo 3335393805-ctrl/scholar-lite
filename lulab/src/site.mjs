@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import bib from 'bibtex-parse-js'
+import bib from './bibtex.cjs'
 const read=f=>fs.readFileSync(f,'utf8'), json=f=>JSON.parse(read(f))
 export const pages=[['home','首页','Home'],['pi','导师介绍','PI'],['team','团队成员','Team'],['research','研究方向','Research'],['publications','科研成果','Publications'],['news','新闻动态','News'],['gallery','课题组生活','Gallery'],['join','加入我们','Join Us']]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')

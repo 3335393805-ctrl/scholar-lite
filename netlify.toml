@@ -1,7 +1,6 @@
 [build]
-  base = "lulab"
-  command = "npm run build"
-  publish = "dist"
+  base = "web"
+  command = "node build.mjs"
+  publish = "site"
 [build.environment]
   NODE_VERSION = "22"
-
