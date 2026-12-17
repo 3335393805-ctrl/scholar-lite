@@ -2,5 +2,6 @@
   base = "web"
   command = "node build.mjs"
   publish = "site"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- :/web :/lulab :/netlify.toml"
 [build.environment]
   NODE_VERSION = "22"
