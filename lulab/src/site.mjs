@@ -24,39 +24,30 @@ research:`<section>${two}<div class="cols"><article><h3>${B('口腔环境中的�
 publications:`<section><div class="tools"><input type="search" id="query" aria-label="搜索论文 Search papers"><select id="year" aria-label="年份 Year"><option value="">全部年份 / All years</option>${[...new Set(list.map(p=>p.year))].map(y=>'<option>'+y+'</option>').join('')}</select><output aria-live="polite">${list.length}</output></div><p id="empty" hidden>${B('没有匹配的论文，请更换关键词或年份。','No matching papers. Try a different keyword or year.')}</p>${papers(list)}${heading('科研项目','Research project')}<p>${project}</p>${link(fund,'深圳市自然科学基金面上项目 · 2026','Shenzhen Natural Science Foundation · 2026')}<p>${link(profile,'专利与荣誉 · 学院主页','Patents and honors · Faculty profile')}</p></section>`,
 news:`<section>${news}</section>`,
 gallery:`<section>${json('gallery.json').map(m=>`<figure><img src="${esc(m.photo)}" alt="${esc(m.caption[0])}"><figcaption>${T(m.caption)}</figcaption></figure>`).join('')}<em>RESEARCH GALLERY</em><h2>${B('科研影像','Research in images')}</h2><div class="cols">${[1,3].map((n,i)=>`<figure><button class="zoom" aria-label="放大 Figure ${n}"><img src="fig${n}.png" alt="Figure ${n}"></button><figcaption>Fig. ${n}　${i?B('剪切速率与微观结构','Shear rate and microstructure'):B('超分子低聚物的设计与组装','Oligomer design and assembly')}　⤢</figcaption></figure>`).join('')}</div><p>${link('https://doi.org/10.1038/s41467-025-63123-9','卢刚等','Gang Lu et al.')} · Nature Communications 16, 7754 (2025) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><dialog><button class="close">${B('关闭','Close')} ×</button><img alt="Research figure"></dialog></section>`,
-join:`<section>
-<div class="cols">
-<article><em>OPEN POSITIONS</em><h2>${B("招生与招聘","Openings")}</h2>
-<h3>${B("博士生与硕士生","PhD and master’s students")}</h3>
-<p>${B("课题组招收博士研究生和硕士研究生。欢迎对高分子合成、生物材料或膜分离感兴趣的同学提前联系，交流拟开展的研究。报考条件和录取安排以学校当年招生简章为准。","We welcome prospective PhD and master’s students interested in polymer synthesis, biomaterials or membrane separation. Get in touch to discuss your research interests. Please follow SUAT’s current admissions guidelines for eligibility and enrollment.")}</p>
-<h3>${B("本科生科研训练","Undergraduate research")}</h3>
-<p>${B("欢迎在读本科生加入课题组开展科研训练，从文献阅读、实验设计和材料表征入手，逐步参与课题研究。","Undergraduates are welcome to join research projects, starting with literature review, experimental design and materials characterization.")}</p>
-<h3>${B("访问学生","Visiting students")}</h3>
-<p>${B("欢迎在读硕士生、博士生申请来组交流，结合自己的研究课题开展合作。课题组可提供一定的科研补助，并协助申请校内住宿。","Current master’s and PhD students may apply for research visits related to their own projects. Research stipends and help applying for campus housing may be available.")}</p>
-<h3>${B("科研岗位","Research positions")}</h3>
-<p>${B("长期招聘研究助理教授、博士后和研究助理。鼓励研究人员自主提出课题，支持跨学科合作、学术交流和科研项目申报。","We recruit research assistant professors, postdoctoral researchers and research assistants year-round. We encourage independent research proposals and support interdisciplinary collaboration, academic exchange and grant applications.")}</p>
-</article>
-<article><em>APPLICATION</em><h2>${B("申请方式","How to apply")}</h2>
-${B("请将申请材料合并为一份 PDF，发送至卢老师的邮箱。","Please combine your application materials into one PDF and send it to Dr. Lu.")}
-<p style="background:#f3f1fc;color:#49327d;padding:12px 16px;font-size:clamp(17px,2vw,23px);font-weight:600;user-select:all;overflow-wrap:anywhere">lugang@suat-sz.edu.cn</p>
-<h3>${B("申请材料","Application materials")}</h3>
-<p><strong>${B("博士生、硕士生及本科生","Graduate and undergraduate applicants")}</strong><br>${B("请附个人简历、已有成绩单及研究兴趣说明。如有科研经历、代表性论文或获奖情况，可一并附上。","Include your CV, available transcripts and a brief statement of research interests. You may also include research experience, selected papers and awards.")}</p>
-<p><strong>${B("访问学生","Visiting students")}</strong><br>${B("请附个人简历、已有的本科及硕士阶段成绩单和代表性论文（如有），并说明拟访问时间和研究计划。","Include your CV, available undergraduate and master’s transcripts, selected publications if available, proposed dates and a short research plan.")}</p>
-<p><strong>${B("博士后及其他科研岗位","Postdoctoral and other research applicants")}</strong><br>${B("请附个人简历，列明教育及工作经历、论文列表和获奖情况，并附代表性论文（如有）。","Send a CV with your education, employment history, publications and awards, along with selected papers if available.")}</p>
-<h3>${B("邮件主题","Email subject")}</h3>
-<p>${B("访问学生申请-姓名-在读院校<br>博士后申请-姓名<br>其他申请建议注明“申请类别-姓名-所在院校或单位”。","Visiting student application – Name – University<br>Postdoctoral application – Name<br>For other applications, include the position or program, your name and affiliation.")}</p>
-</article></div></section>
-<section class="tint"><em>RESEARCH AREAS</em><h2>${B("招聘方向","Research areas")}</h2>
-<h3>${B("01　高分子材料表界面","01　Polymer surfaces and interfaces")}</h3><p>${B("从高分子合成与表面功能化出发，研究水分、温度和机械载荷对界面黏附及材料内聚力的影响，提升材料在复杂环境中的安全性和长期稳定性。","We use polymer synthesis and surface functionalization to study how moisture, temperature and mechanical loads affect adhesion and cohesion, with a focus on safety and long-term stability.")}</p>
-<h3>${B("02　生物材料与生物电子","02　Biomaterials and bioelectronics")}</h3><p>${B("利用可逆的超分子相互作用设计动态水凝胶、黏附材料与功能涂层，研究湿态黏附、抗菌和自修复机制，探索口腔生物膜干预和柔性生物电子器件中的应用。","We design hydrogels, adhesives and coatings using reversible supramolecular interactions. We investigate wet adhesion, antibacterial activity and self-healing for oral biofilm control and flexible bioelectronic devices.")}</p>
-<h3>${B("03　膜分离与离子传输","03　Membrane separation and ion transport")}</h3><p>${B("调控超分子组装膜的孔道结构与表面化学，研究分子筛分、抗污染和离子传输，面向血液透析、水净化及新能源离子传导膜开展研究。","We tune pore structure and surface chemistry in supramolecular membranes to investigate molecular sieving, fouling resistance and ion transport for hemodialysis, water purification and energy applications.")}</p>
-<h3>${B("专业背景与技能","Background and skills")}</h3><p>${B("欢迎化学、化工、高分子科学、材料科学、生物医学工程和微生物学等相关专业的申请人。我们重视独立思考、团队协作和英文读写能力。有静电纺丝、3D 打印、精密涂层制备、细胞或动物实验经验者优先。","We welcome applicants in chemistry, chemical engineering, polymer science, materials science, biomedical engineering, microbiology and related fields. We value independent thinking, teamwork and scientific reading and writing in English. Experience in electrospinning, 3D printing, precision coating, or cell or animal studies is a plus.")}</p></section>`}
+join:`<section class="recruit">
+<h2>${B("招聘方向","Research areas")}</h2>
+<div class="areas">
+<article><em>01</em><h3>${B("高分子材料表界面","Polymer surfaces and interfaces")}</h3><p>${B("高分子合成与表面功能化，研究材料在复杂环境中的黏附、稳定性与安全性。","Polymer synthesis and surface modification for adhesion, stability and safety in complex environments.")}</p></article>
+<article><em>02</em><h3>${B("生物材料与生物电子","Biomaterials and bioelectronics")}</h3><p>${B("设计动态水凝胶与功能涂层，用于口腔生物膜干预和柔性生物电子器件。","Dynamic hydrogels and functional coatings for oral biofilm control and flexible bioelectronics.")}</p></article>
+<article><em>03</em><h3>${B("膜分离与离子传输","Membrane separation and ion transport")}</h3><p>${B("开发超分子组装膜，用于血液透析、水净化和能源器件中的离子传输。","Supramolecular membranes for hemodialysis, water purification and ion transport in energy devices.")}</p></article>
+</div>
+<div class="cols"><div>
+<h2>${B("招生与招聘","Openings")}</h2>
+<p><strong>${B("学生招生","Students")}</strong>　${B("招收博士生、硕士生，欢迎本科生参加科研训练，在读硕士生和博士生可申请访问交流。","We welcome PhD and master’s applicants, undergraduates seeking research experience and visiting graduate students.")}</p>
+<p><strong>${B("科研岗位","Research positions")}</strong>　${B("长期招聘研究助理教授、博士后和研究助理。","We recruit research assistant professors, postdoctoral researchers and research assistants year-round.")}</p>
+<p>${B("欢迎化学、化工、高分子、材料、生物医学工程及微生物学等相关专业的同学和研究人员联系。","We welcome applicants in chemistry, chemical engineering, polymer science, materials science, biomedical engineering, microbiology and related fields.")}</p>
+</div><div class="apply">
+<h2>${B("申请方式","How to apply")}</h2>
+<strong class="address">lugang@suat-sz.edu.cn</strong>
+<p>${B("请将个人简历和代表性论文（如有）合并为一份 PDF，学生申请请附成绩单。","Email your CV and selected papers, if available, in one PDF. Student applicants should include transcripts.")}</p>
+<p><strong>${B("邮件主题","Subject")}</strong>　${B("申请类别-姓名（访问学生请加注在读院校）","Position or program – Name. Visiting students should also include their university.")}</p>
+</div></div></section>`}
 
 export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
 const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
 const mark=read('public/mark.svg')
-const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}</style></head>
+const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${page==="join"||preview?`[data-page="join"] .title{padding-block:22px}[data-page="join"] .title h1{margin:3px 0;font-size:34px}.recruit{padding-block:34px 42px}.recruit h2{font-size:24px;margin:0 0 18px}.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-bottom:36px}.areas article{border-top:2px solid #624793;padding-top:14px}.areas article:nth-child(2){border-color:#168683}.areas article:nth-child(2) em{color:#147875}.areas h3{font-size:20px;margin:5px 0}.recruit p{margin:6px 0 14px;line-height:1.7}.areas p{margin-bottom:0}.recruit strong{color:#282344}.apply{background:#f5f5fb;padding:26px 5%;border-radius:8px;align-self:start}.apply .address{display:block;color:#503587;font-size:clamp(17px,1.65vw,22px);user-select:all;overflow-wrap:anywhere}.apply p:last-child{margin-bottom:0}.recruit .cols{border-top:1px solid #dedeea;padding-top:30px;align-items:start}@media(max-width:760px){[data-page="join"] .title{padding-block:14px}[data-page="join"] .title h1{font-size:27px}.recruit{padding-block:22px}.recruit h2{font-size:21px;margin-bottom:12px}.areas{display:block;margin-bottom:20px}.areas article{display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:10px 0;border-width:1px}.areas h3{font-size:17px;margin:0}.areas p{grid-column:2;margin:3px 0 0;font-size:14px;line-height:1.5}.recruit .cols{padding-top:20px}.apply{margin-top:22px;padding:18px}}`:""}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
 <footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div><a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a></footer>
