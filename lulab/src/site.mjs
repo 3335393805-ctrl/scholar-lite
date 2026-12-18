@@ -12,7 +12,20 @@ const selectedPapers=['10.1038/s41467-025-57353-0','10.1126/sciadv.aea3097','10.
   .map(doi=>list.find(p=>p.doi?.trim().toLowerCase()===doi)).filter(Boolean)
 const papers=(arr,highlightPI=false)=>arr.map(p=>`<article class="paper" data-year="${p.year}"><div><b>${p.journal}</b><br>${p.year} · ${p.volume||''} ${p.pages||''}</div><div><h3>${p.doi?'<a href="https://doi.org/'+p.doi+'">'+p.title+' ↗</a>':p.title}</h3><small>${(p.author||'').split(' and ').map(a=>a.split(', ').reverse().join(' ')).map(name=>highlightPI && name==='Gang Lu'?'<strong>Gang Lu</strong>':name).join(', ')}</small></div></article>`).join('')
 const project=B('动态共价交联水凝胶的构筑及其口腔生物膜精准干预机制','Dynamic covalently crosslinked hydrogels for targeted intervention in oral biofilms')
-const news=json('news.json').map(([date,title,url])=>`<a class="item" href="${esc(url)}"><time>${date}</time><strong>${T(title)}</strong><i>↗</i></a>`).join('')
+const news=json('news.json').sort((a,b)=>b.date.slice(0,7).localeCompare(a.date.slice(0,7)))
+function newsEntry({date,title,description,photos=[]},compact){
+ const visible=compact?photos.slice(0,1):photos
+ const media=visible.length?`<div class="story-media count-${visible.length}">${visible.map(({file,alt},i)=>
+  `<button class="story-photo" type="button" aria-haspopup="dialog" aria-label="放大照片 / Enlarge · ${esc(alt.join(' · '))}"><img src="${esc(file)}" alt="${esc(alt.join(' · '))}" loading="lazy"></button>`).join('')}</div>`:''
+ const stamp=`<time datetime="${date}">${date}</time>`
+ return `<article class="story ${media?'illustrated':'brief'}">${media||stamp}<div class="story-text">${media?stamp:''}<h3>${T(title)}</h3>${!compact&&description?'<p>'+T(description)+'</p>':''}</div></article>`
+}
+const stories=(compact=false)=>`<div class="stories${compact?' digest':''}">${(compact?news.slice(0,3):news).map(item=>newsEntry(item,compact)).join('')}</div>`
+const newsViewer=`<dialog class="story-view" aria-label="新闻照片 / News photos">
+ <div class="photo-bar"><span class="photo-index"></span><button type="button" class="photo-close">${B('关闭','Close')} ×</button></div>
+ <img alt="">
+ <div class="photo-bar"><button type="button" class="photo-prev" aria-label="上一张 / Previous">←</button><span class="photo-caption"></span><button type="button" class="photo-next" aria-label="下一张 / Next">→</button></div>
+</dialog>`
 const two=`<div class="cols"><article><em>01　 BIOINTERFACES</em><h3>${B('动态超分子软物质与生物界面','Dynamic soft matter and biointerfaces')}</h3><p>${B('在唾液冲刷和反复咀嚼下，材料怎样才能牢固地留在牙面？我们研究可逆分子网络如何在受力后重新结合，开发用于龋齿防治的仿生水凝胶和功能涂层。','How can a coating stay on teeth through saliva flow and chewing? We study how reversible networks reassemble under stress and design hydrogels and coatings for caries prevention and treatment.')}</p></article><article><em>02　 MEMBRANES</em><h3>${B('超分子组装膜与多维分离','Supramolecular membranes and separation')}</h3><p>${B('如何让目标分子快速通过膜，同时减少蛋白质在膜表面的沉积？我们调节表面化学和孔道结构，研究物质输运、分离选择性与长期稳定性之间的关系。','How can a membrane transport selected molecules rapidly while limiting protein deposition? We investigate how surface chemistry and pore structure govern transport, selectivity and long-term stability.')}</p></article></div>`
 
 const heading=(z,e,id)=>`<div class="heading"><h2>${B(z,e)}</h2>${id?link('@'+id,'查看全部','View all'):''}</div>`
@@ -65,7 +78,7 @@ const pubPage=`<section class="pub-page">
 </section>`
 
 const blocks={
-home:read('src/home.html')+`<section><div class="summary">${B("卢刚课题组隶属深圳理工大学生物医学工程学院。我们研究超分子网络在水、应力和复杂生理环境中如何重组，以及这种重组怎样影响材料的界面黏附和分子输运。","Based in the Faculty of Biomedical Engineering at Shenzhen University of Advanced Technology, Lu Lab studies how water, stress and physiological environments reshape supramolecular networks and influence adhesion and molecular transport.")}</div>${heading('研究方向','Research','research')}${two}${heading('新闻动态','News','news')}${news}</section>`+join,
+home:read('src/home.html')+`<section><div class="summary">${B("卢刚课题组隶属深圳理工大学生物医学工程学院。我们研究超分子网络在水、应力和复杂生理环境中如何重组，以及这种重组怎样影响材料的界面黏附和分子输运。","Based in the Faculty of Biomedical Engineering at Shenzhen University of Advanced Technology, Lu Lab studies how water, stress and physiological environments reshape supramolecular networks and influence adhesion and molecular transport.")}</div>${heading('研究方向','Research','research')}${two}${heading('新闻动态','News','news')}${stories(true)}</section>`+join,
 pi:`<section>
 <div class="profile">
   <img src="gang-lu.png" width="417" height="555" alt="卢刚 · Gang Lu">
@@ -85,7 +98,7 @@ ${heading('代表论文','Selected papers','publications')}${papers(selectedPape
 team:`<section><em>LU LAB</em><h2>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</h2>${link('@pi','课题组负责人 · 卢刚','Group leader · Gang Lu')}<div class="cols">${json('team.json').map(m=>`<article>${m.photo?'<img class="avatar" alt="" src="'+esc(m.photo)+'">':''}<h3>${T(m.name)}</h3>${T(m.role)}<p>${T(m.research)}</p></article>`).join('')}</div></section>`+join,
 research:`<section>${two}<div class="cols"><article><h3>${B('口腔环境中的黏附与自修复','Adhesion and self-repair in the mouth')}</h3><p>${B('通过调节可逆交联点的数量和寿命，研究水凝胶对组织形变的适应性。评价材料在湿态下的黏附、自愈合与主动抗菌性能，同时考察降解产物的安全性及免疫反应。','We vary the density and lifetime of reversible crosslinks to study how gels follow tissue deformation. We examine wet adhesion, self-healing and antibacterial activity alongside degradation safety and immune response.')}</p>${link('https://doi.org/10.1126/sciadv.aea3097','延伸阅读 · 限域水合与水下黏附','Read about confined hydration')}</article><article><h3>${B('从医疗分离到水与能源','From medical devices to water and energy')}</h3><p>${B('面向血液透析与体外膜肺氧合（ECMO），研究膜与血液接触时的抗污染和传质性能。面向水净化、环境修复与能源转换，研究亚纳米通道如何筛分溶质并调控离子传导。','We study fouling and mass transfer in membranes for hemodialysis and extracorporeal membrane oxygenation (ECMO). We also investigate solute sieving and ion transport in subnanometer channels for water treatment, remediation and energy conversion.')}</p>${link('https://doi.org/10.1038/s41467-025-61352-6','延伸阅读 · 反渗透脱盐膜','Read about reverse osmosis')}</article></div></section>`,
 publications:pubPage,
-news:`<section>${news}</section>`,
+news:`<section class="news-page">${stories()}</section>`,
 gallery:`<section>${json('gallery.json').map(m=>`<figure><img src="${esc(m.photo)}" alt="${esc(m.caption[0])}"><figcaption>${T(m.caption)}</figcaption></figure>`).join('')}<em>RESEARCH GALLERY</em><h2>${B('科研影像','Research in images')}</h2><div class="cols">${[1,3].map((n,i)=>`<figure><button class="zoom" aria-label="放大 Figure ${n}"><img src="fig${n}.png" alt="Figure ${n}"></button><figcaption>Fig. ${n}　${i?B('剪切速率与微观结构','Shear rate and microstructure'):B('超分子低聚物的设计与组装','Oligomer design and assembly')}　⤢</figcaption></figure>`).join('')}</div><p>${link('https://doi.org/10.1038/s41467-025-63123-9','卢刚等','Gang Lu et al.')} · Nature Communications 16, 7754 (2025) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><dialog><button class="close">${B('关闭','Close')} ×</button><img alt="Research figure"></dialog></section>`,
 join:`<section class="recruit">
 <h2>${B("招聘方向","Research areas")}</h2>
@@ -110,7 +123,7 @@ export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
 const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
 const mark=read('public/mark.svg')
-const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${page==='publications'||preview?read('src/publications.css'):''}${page==='pi'||preview?`
+const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${['home','news'].includes(page)||preview?read('src/news.css'):''}${page==='publications'||preview?read('src/publications.css'):''}${page==='pi'||preview?`
 .profile img{height:auto}
 .bio h2{margin:6px 0 10px}
 .bio p{margin:10px 0}
@@ -126,7 +139,9 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
 <footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>
+${['home','news'].includes(page)||preview?newsViewer:''}
 <script>${read('src/app.js')}
+${['home','news'].includes(page)||preview?read('src/news.js'):''}
 if(document.querySelector('canvas')){${read('src/motion.js')}}</script></body></html>`
 return html.replace(/href="@([a-z]+)"/g,(_,id)=>'href="'+(preview?'#'+id:id==='home'?'/':'/'+id+'/')+'"').replace(/src="([^"]+)"/g,(_,file)=>'src="'+(preview?'data:image/'+(file.endsWith('webp')?'webp':file.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync('public/'+file).toString('base64'):'/'+file)+'"')
 }

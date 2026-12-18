@@ -1,26 +1,243 @@
 [
-  [
-    "2026-12-11",
-    [
+  {
+    "date": "2026-12",
+    "title": [
+      "本科生走进实验室，了解口腔生物膜研究",
+      "Undergraduates explore oral biofilm research"
+    ],
+    "description": [
+      "课题组参与本科生实验室轮转，向同学们介绍口腔生物膜项目，并现场演示材料测试。",
+      "During their lab rotation, undergraduates learned about our oral biofilm project and watched a materials testing demonstration."
+    ],
+    "photos": [
+      {
+        "file": "news/rotation.webp",
+        "alt": [
+          "本科生实验室轮转现场",
+          "Undergraduate lab rotation"
+        ]
+      },
+      {
+        "file": "news/demo.webp",
+        "alt": [
+          "材料测试现场演示",
+          "Materials testing demonstration"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": [
       "卢刚老师的口腔生物膜研究项目入选深圳市自然科学基金面上项目拟资助名单",
       "Oral biofilm project selected for proposed funding by the Shenzhen Natural Science Foundation"
+    ]
+  },
+  {
+    "date": "2026-11",
+    "title": [
+      "课题组获第二十八届高交会优秀科研成果创新奖",
+      "Lu Lab wins an innovation award at the 28th China Hi-Tech Fair"
     ],
-    "https://suat-sz.edu.cn/swyxgcxy/info/1023/1360.htm"
-  ],
-  [
-    "2025-11",
-    [
-      "卢刚等在 Science Advances 发表限域水合与水下黏附研究",
-      "Gang Lu and colleagues report confined hydration for underwater adhesion in Science Advances"
+    "description": [
+      "课题组在深圳理工大学展位展示了获奖项目“咀嚼响应可食用水凝胶：龋齿防控靶向生物膜干预材料”。",
+      "At the SUAT booth, the team presented its chewing-responsive edible hydrogel designed to target oral biofilms for caries prevention. The project received the Outstanding Scientific Research Achievement Innovation Award."
     ],
-    "https://doi.org/10.1126/sciadv.aea3097"
-  ],
-  [
-    "2025-07-08",
-    [
-      "超分子纳米晶膜反渗透脱盐研究发表于 Nature Communications",
-      "Supramolecular nanocrystalline membranes for reverse osmosis published in Nature Communications"
+    "photos": [
+      {
+        "file": "news/fair-team.webp",
+        "alt": [
+          "课题组成员在高交会现场手持奖牌合影",
+          "Team members with the award at the fair"
+        ]
+      },
+      {
+        "file": "news/fair-award.webp",
+        "alt": [
+          "优秀科研成果创新奖奖牌",
+          "Outstanding Scientific Research Achievement Innovation Award"
+        ]
+      },
+      {
+        "file": "news/fair-samples.webp",
+        "alt": [
+          "可食用水凝胶样品及项目展板",
+          "Edible hydrogel samples and project display"
+        ]
+      },
+      {
+        "file": "news/fair-booth.webp",
+        "alt": [
+          "深圳理工大学高交会展位",
+          "SUAT booth at the fair"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-09",
+    "title": [
+      "实验室装修完成，科研仪器陆续就位",
+      "Lab renovations completed and equipment installed"
     ],
-    "https://doi.org/10.1038/s41467-025-61352-6"
-  ]
+    "description": [
+      "新实验室配备了材料试验机、流变仪和纯水系统。",
+      "The new lab is equipped with a materials testing machine, a rheometer and a water purification system."
+    ],
+    "photos": [
+      {
+        "file": "news/lab.webp",
+        "alt": [
+          "实验室全景",
+          "Inside the new lab"
+        ]
+      },
+      {
+        "file": "news/testing.webp",
+        "alt": [
+          "材料试验机",
+          "Materials testing machine"
+        ]
+      },
+      {
+        "file": "news/rheometer.webp",
+        "alt": [
+          "流变仪",
+          "Rheometer"
+        ]
+      },
+      {
+        "file": "news/purification.webp",
+        "alt": [
+          "实验室纯水系统",
+          "Water purification system"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-09",
+    "title": [
+      "祝贺郭泽阳同学荣获一等奖学金！",
+      "Congratulations to Zeyang Guo on receiving a first-class scholarship!"
+    ]
+  },
+  {
+    "date": "2026-08",
+    "title": [
+      "课题组第一次聚餐",
+      "Our first group dinner"
+    ],
+    "photos": [
+      {
+        "file": "news/dinner-group.webp",
+        "alt": [
+          "课题组首次聚餐合影",
+          "Group photo at our first dinner"
+        ]
+      },
+      {
+        "file": "news/dinner.webp",
+        "alt": [
+          "成员们一起烤肉",
+          "Sharing a barbecue"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-08",
+    "title": [
+      "卢刚老师在苏州作超分子纳米晶膜学术报告",
+      "Gang Lu presents research on supramolecular nanocrystalline membranes in Suzhou"
+    ],
+    "description": [
+      "8 月 5 日至 9 日，第十二届全国膜与膜过程学术报告会在苏州举行。卢刚老师作口头报告，介绍如何利用界面氢键调控超分子纳米晶膜。",
+      "At the 12th China Congress on Membranes and Membrane Processes in Suzhou (August 5–9), Gang Lu presented “Supramolecular Nanocrystalline Membranes Tuned by Interfacial Hydrogen Bonding.”"
+    ],
+    "photos": [
+      {
+        "file": "news/suzhou.webp",
+        "alt": [
+          "卢刚老师在苏州介绍聚合物膜",
+          "Gang Lu discussing polymer membranes in Suzhou"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-08",
+    "title": [
+      "欢迎 2026 级硕士研究生梁鑫翔、郭泽阳加入课题组！",
+      "Welcome to our new master’s students, Xinxiang Liang and Zeyang Guo!"
+    ]
+  },
+  {
+    "date": "2026-07",
+    "title": [
+      "卢刚老师在常州作口腔生物膜调控学术报告",
+      "Gang Lu presents research on chewing-activated biofilm control in Changzhou"
+    ],
+    "description": [
+      "7 月 29 日至 31 日，第十二届 WACBE 生物工程大会在常州举行。卢刚老师作口头报告，介绍咀嚼激活的可食用黏附水凝胶在口腔生物膜调控中的应用。",
+      "At the 12th WACBE Congress on Bioengineering in Changzhou (July 29–31), Gang Lu presented “Edible Adhesive Hydrogels for Chewing-Activated Biofilm Control.”"
+    ],
+    "photos": [
+      {
+        "file": "news/wacbe.webp",
+        "alt": [
+          "卢刚老师在常州作口头报告",
+          "Gang Lu speaking in Changzhou"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-07",
+    "title": [
+      "欢迎罗宇泽博士加入课题组！",
+      "Welcome to Lu Lab, Dr. Yuze Luo!"
+    ]
+  },
+  {
+    "date": "2026-07",
+    "title": [
+      "欢迎 2026 级博士研究生杜心雨加入课题组！",
+      "Welcome to our new PhD student, Xinyu Du!"
+    ]
+  },
+  {
+    "date": "2026-06",
+    "title": [
+      "欢迎 2025 级本科生晓辉加入课题组！",
+      "Welcome to Xiaohui, an undergraduate from the 2025 cohort!"
+    ]
+  },
+  {
+    "date": "2026-06",
+    "title": [
+      "欢迎访问学生罗巽加入课题组！",
+      "Welcome to our visiting student, Xun Luo!"
+    ]
+  },
+  {
+    "date": "2026-03",
+    "title": [
+      "仿生界面与膜工程课题组正式成立",
+      "Lu Lab established at SUAT"
+    ],
+    "description": [
+      "卢刚老师在深圳理工大学生物医学工程学院组建课题组，开展仿生界面与膜工程研究。",
+      "Gang Lu established the Biomimetic Interfaces and Membrane Engineering Group at the Faculty of Biomedical Engineering, Shenzhen University of Advanced Technology."
+    ],
+    "photos": [
+      {
+        "file": "news/campus.webp",
+        "alt": [
+          "深圳理工大学校园",
+          "SUAT campus"
+        ]
+      }
+    ]
+  }
 ]
