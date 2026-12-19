@@ -116,28 +116,84 @@ research:`<section>${two}<div class="cols"><article><h3>${B('口腔环境中的�
 publications:pubPage,
 news:`<section class="news-page">${stories()}</section>`,
 gallery:`<section>${json('gallery.json').map(m=>`<figure><img src="${esc(m.photo)}" alt="${esc(m.caption[0])}"><figcaption>${T(m.caption)}</figcaption></figure>`).join('')}<em>RESEARCH GALLERY</em><h2>${B('科研影像','Research in images')}</h2><div class="cols">${[1,3].map((n,i)=>`<figure><button class="zoom" aria-label="放大 Figure ${n}"><img src="fig${n}.png" alt="Figure ${n}"></button><figcaption>Fig. ${n}　${i?B('剪切速率与微观结构','Shear rate and microstructure'):B('超分子低聚物的设计与组装','Oligomer design and assembly')}　⤢</figcaption></figure>`).join('')}</div><p>${link('https://doi.org/10.1038/s41467-025-63123-9','卢刚等','Gang Lu et al.')} · Nature Communications 16, 7754 (2025) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><dialog><button class="close">${B('关闭','Close')} ×</button><img alt="Research figure"></dialog></section>`,
-join:`<section class="recruit">
-<h2>${B("招聘方向","Research areas")}</h2>
+join:`<section class="join-lead" aria-labelledby="join-name">
+ <div class="lab-scene">
+  <img src="news/demo.webp" alt="课题组成员在实验室演示材料测试 · Materials testing in Lu Lab">
+  <svg class="interface-edge" viewBox="0 0 200 500" preserveAspectRatio="none" aria-hidden="true">
+   <path fill="#76ccc6" opacity=".63" d="M0 0H165C117 151 -19 217 107 500H0Z"/>
+   <path fill="#e1dcf5" opacity=".93" d="M0 0H114C103 172 -19 196 141 500H0Z"/>
+   <path fill="#f8f8fd" d="M0 0H138C95 158 -37 233 88 500H0Z"/>
+   <path fill="none" stroke="#8273bf" stroke-width="1.2" d="M104 0C78 150 -41 225 122 500"/>
+  </svg>
+ </div>
+ <div class="join-copy">
+  <div class="join-heading"><h1 id="join-name">${B("加入我们","Join Lu Lab")}</h1><span lang="zh" class="join-en" aria-hidden="true">Join Lu Lab</span></div>
+  <h2>${B("招聘方向","Research areas")}</h2>
 <div class="areas">
-<article><em>01</em><h3>${B("高分子材料表界面","Polymer surfaces and interfaces")}</h3><p>${B("高分子合成与表面功能化，研究材料在复杂环境中的黏附、稳定性与安全性。","Polymer synthesis and surface modification for adhesion, stability and safety in complex environments.")}</p></article>
-<article><em>02</em><h3>${B("生物材料与生物电子","Biomaterials and bioelectronics")}</h3><p>${B("设计动态水凝胶与功能涂层，用于口腔生物膜干预和柔性生物电子器件。","Dynamic hydrogels and functional coatings for oral biofilm control and flexible bioelectronics.")}</p></article>
-<article><em>03</em><h3>${B("膜分离与离子传输","Membrane separation and ion transport")}</h3><p>${B("开发超分子组装膜，用于血液透析、水净化和能源器件中的离子传输。","Supramolecular membranes for hemodialysis, water purification and ion transport in energy devices.")}</p></article>
+<article><svg viewBox="0 0 80 72" aria-hidden="true">
+ <path fill="#eee9fa" stroke="none" d="M7 45 Q27 34 50 43T75 41V56Q59 66 39 57T7 59Z"/>
+ <path d="M6 46Q24 36 41 43T74 42M6 57Q24 47 41 54T74 53"/>
+ <path d="M18 42C3 25 31 31 20 13M39 42C52 31 25 28 38 17S53 20 52 22M58 46C51 33 74 34 65 17"/>
+ <g fill="#138986" stroke="white" stroke-width="1.5"><circle cx="20" cy="13" r="4.5"/><circle cx="52" cy="22" r="4.5"/><circle cx="65" cy="17" r="4.5"/></g>
+ <g fill="#533591" stroke="none"><circle cx="18" cy="42" r="3"/><circle cx="39" cy="42" r="3"/><circle cx="58" cy="46" r="3"/></g>
+</svg><div><h3>${B("高分子材料表界面","Polymer surfaces and interfaces")}</h3><p>${B("高分子合成与表面功能化，研究材料在复杂环境中的黏附、稳定性与安全性。","Polymer synthesis and surface modification for adhesion, stability and safety in complex environments.")}</p></div></article>
+<article><svg viewBox="0 0 80 72" aria-hidden="true">
+ <path fill="#e2f4f2" stroke="#198784" d="M6 40Q26 29 42 40T74 39V54Q57 64 41 54T6 55Z"/>
+ <path stroke="#198784" d="M11 48Q23 41 40 49T69 48"/>
+ <path fill="#f1edfb" d="M6 34Q24 23 41 34T74 33L60 15Q51 22 38 15T10 15Z"/>
+ <path d="M16 23L25 22Q30 17 35 24L39 28Q42 31 45 25T54 25L60 26"/>
+ <g fill="#168785" stroke="white" stroke-width="1.5"><circle cx="16" cy="23" r="4"/><circle cx="60" cy="26" r="4"/></g>
+ <path d="M50 9L53 4M60 9L65 6"/>
+</svg><div><h3>${B("生物材料与生物电子","Biomaterials and bioelectronics")}</h3><p>${B("设计动态水凝胶与功能涂层，用于口腔生物膜干预和柔性生物电子器件。","Dynamic hydrogels and functional coatings for oral biofilm control and flexible bioelectronics.")}</p></div></article>
+<article><svg viewBox="0 0 80 72" aria-hidden="true">
+ <path fill="#ece7fa" d="M7 33L24 22H72L56 33Z"/>
+ <path fill="#d4c8f1" d="M56 33L72 22V34L56 45Z"/>
+ <path fill="#faf8ff" d="M7 33H56V45H7Z"/>
+ <path fill="#fff" d="M14 33V45M27 33V45M40 33V45M51 33V45"/>
+ <g fill="white" stroke-width="1.6"><ellipse cx="22" cy="27.5" rx="4.8" ry="2.1"/><ellipse cx="37" cy="27.5" rx="4.8" ry="2.1"/><ellipse cx="52" cy="27.5" rx="4.8" ry="2.1"/></g>
+ <g fill="#158481" stroke="white" stroke-width="1.2"><circle cx="22" cy="13" r="4"/><circle cx="37" cy="8" r="3.5"/><circle cx="50" cy="15" r="5"/><circle cx="21" cy="55" r="3.5"/><circle cx="48" cy="61" r="3.5"/></g>
+ <path stroke="#158481" d="M36 15V21M33 18L36 21L39 18M33 49V62M29 58L33 62L37 58"/>
+</svg><div><h3>${B("膜分离与离子传输","Membrane separation and ion transport")}</h3><p>${B("开发超分子组装膜，用于血液透析、水净化和能源器件中的离子传输。","Supramolecular membranes for hemodialysis, water purification and ion transport in energy devices.")}</p></div></article>
 </div>
-<div class="cols"><div>
+</div></section>
+<section class="recruit"><div>
 <h2>${B("招生与招聘","Openings")}</h2>
-<p><strong>${B("学生招生","Students")}</strong>　${B("招收博士生、硕士生，欢迎本科生参加科研训练，在读硕士生和博士生可申请访问交流。","We welcome PhD and master’s applicants, undergraduates seeking research experience and visiting graduate students.")}</p>
-<p><strong>${B("科研岗位","Research positions")}</strong>　${B("长期招聘研究助理教授、博士后和研究助理。","We recruit research assistant professors, postdoctoral researchers and research assistants year-round.")}</p>
+<p><strong>${B("学生招生","Students")}</strong> ${B("招收博士生、硕士生，欢迎本科生参加科研训练，在读硕士生和博士生可申请访问交流。","We welcome PhD and master’s applicants, undergraduates seeking research experience and visiting graduate students.")}</p>
+<p><strong>${B("科研岗位","Research positions")}</strong> ${B("长期招聘研究助理教授、博士后和研究助理。","We recruit research assistant professors, postdoctoral researchers and research assistants year-round.")}</p>
 <p>${B("欢迎化学、化工、高分子、材料、生物医学工程及微生物学等相关专业的同学和研究人员联系。","We welcome applicants in chemistry, chemical engineering, polymer science, materials science, biomedical engineering, microbiology and related fields.")}</p>
 </div><div class="apply">
 <h2>${B("申请方式","How to apply")}</h2>
-<strong class="address">lugang@suat-sz.edu.cn</strong>
+<div class="mail-line">
+ <strong class="address">lugang@suat-sz.edu.cn</strong>
+ <button type="button" class="copy-mail" aria-label="复制邮箱 / Copy email" title="复制邮箱 / Copy email">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>
+ </button>
+ <span class="mail-status" role="status"></span>
+</div>
 <p>${B("请将个人简历和代表性论文（如有）合并为一份 PDF，学生申请请附成绩单。","Email your CV and selected papers, if available, in one PDF. Student applicants should include transcripts.")}</p>
-<p><strong>${B("邮件主题","Subject")}</strong>　${B("申请类别-姓名（访问学生请加注在读院校）","Position or program – Name. Visiting students should also include their university.")}</p>
-</div></div></section>`}
+<p><strong>${B("邮件主题","Subject")}</strong> ${B("申请类别-姓名（访问学生请加注在读院校）","Position or program – Name. Visiting students should also include their university.")}</p>
+</div></section>
+<footer class="join-foot">
+ <svg class="membrane" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#d9d6f2" d="M0 3C382 -17 723 137 1440 106V160H0Z"/>
+  <path fill="#aea9df" d="M0 17C483 1 795 153 1440 89V160H0Z"/>
+  <path fill="#8ccdc9" d="M0 58C584 -67 902 190 1440 69V160H0Z"/>
+  <path fill="#7064b4" d="M0 35C408 14 858 178 1440 97V160H0Z"/>
+  <path fill="#392e79" d="M0 51C430 27 853 190 1440 112V160H0Z"/>
+  <g fill="none" stroke="white" stroke-width="1.1" opacity=".68">
+   ${Array.from({length:9},(_,i)=>`<path d="M0 ${23+5*i}C440 ${1-3*i} 922 ${185+i*3} 1440 ${78+5*i}"/>`).join('')}
+  </g>
+ </svg>
+ <div class="foot-inner">
+  <div class="lab-signature">${read('public/mark.svg')}Lu Lab</div>
+  <strong>${B("仿生界面与膜工程课题组","Biomimetic Interfaces and Membrane Engineering Group")}</strong>
+  <div class="foot-contacts"><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')}</a><span>lugang@suat-sz.edu.cn</span></div>
+ </div>
+</footer>`}
 
 export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
-const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
+const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'||id==='join'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
 const mark=read('public/mark.svg')
 const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${['home','news'].includes(page)||preview?read('src/news.css'):''}${page==='home'||preview?read('src/carousel.css'):''}${page==='publications'||preview?read('src/publications.css'):''}${page==='pi'||preview?`
 .profile img{height:auto}
@@ -151,12 +207,13 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 .bio p{margin:16px 0 0}.pi-email{margin-top:12px}
 .pi-divider{display:none}.pi-faculty{display:block}.pi-name strong{display:block;text-wrap:balance}.pi-name{line-height:1.55;font-size:14px}.pi-name em{display:none}.pi-name h2{font-size:26px;margin:0 0 6px}.pi-name>div{margin-top:6px}
 }
-`:''}${page==="join"||preview?`[data-page="join"] .title{padding-block:22px}[data-page="join"] .title h1{margin:3px 0;font-size:34px}.recruit{padding-block:34px 42px}.recruit h2{font-size:24px;margin:0 0 18px}.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-bottom:36px}.areas article{border-top:2px solid #624793;padding-top:14px}.areas article:nth-child(2){border-color:#168683}.areas article:nth-child(2) em{color:#147875}.areas h3{font-size:20px;margin:5px 0}.recruit p{margin:6px 0 14px;line-height:1.7}.areas p{margin-bottom:0}.recruit strong{color:#282344}.apply{background:#f5f5fb;padding:26px 5%;border-radius:8px;align-self:start}.apply .address{display:block;color:#503587;font-size:clamp(17px,1.65vw,22px);user-select:all;overflow-wrap:anywhere}.apply p:last-child{margin-bottom:0}.recruit .cols{border-top:1px solid #dedeea;padding-top:30px;align-items:start}@media(max-width:760px){[data-page="join"] .title{padding-block:14px}[data-page="join"] .title h1{font-size:27px}.recruit{padding-block:22px}.recruit h2{font-size:21px;margin-bottom:12px}.areas{display:block;margin-bottom:20px}.areas article{display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:10px 0;border-width:1px}.areas h3{font-size:17px;margin:0}.areas p{grid-column:2;margin:3px 0 0;font-size:14px;line-height:1.5}.recruit .cols{padding-top:20px}.apply{margin-top:22px;padding:18px}}`:""}</style></head>
+`:''}${page==='join'||preview?read('src/join.css'):''}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
-<footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>
+${page==='join'&&!preview?'':`<footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>`}
 ${['home','news'].includes(page)||preview?newsViewer:''}
 <script>${read('src/app.js')}
+${page==='join'||preview?read('src/join.js'):''}
 ${['home','news'].includes(page)||preview?read('src/news.js'):''}
 ${page==='home'||preview?read('src/carousel.js'):''}
 if(document.querySelector('canvas')){${read('src/motion.js')}}</script></body></html>`
