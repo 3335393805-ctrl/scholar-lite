@@ -19,10 +19,6 @@
 .story-media img[src*="testing"]{object-position:50% 80%}
 .story-media img[src*="rheometer"]{object-position:50% 55%}
 .story-media img[src*="fair-award"]{object-position:85% center}
-.digest .story{grid-template-columns:156px 1fr;gap:32px;padding:16px 0;border-top:1px solid #e2e0eb;border-bottom:0}
-.digest .story-media{height:90px}
-.digest .story h3{font-size:18px;margin-top:4px;font-weight:600}
-.digest .brief h3{margin:0}
 .story-view{border-radius:9px;padding:12px;background:#15142a;color:white;width:fit-content;max-width:96vw;max-height:96dvh}
 .story-view::backdrop{background:#111127cd}
 .story-view img{margin:auto;width:auto;height:auto;max-width:90vw;max-height:72vh;max-height:calc(95dvh - 144px);object-fit:contain}
@@ -45,7 +41,4 @@ body:has(.story-view[open]){overflow:hidden}
 .story time{font-size:13px}
 .story h3,.story.brief h3{margin-top:5px}
 .story.brief h3{font-size:16px}
-.digest .story{display:grid;grid-template-columns:28% 1fr;gap:15px}
-.digest .brief{display:block}.digest .story h3{font-size:16px}
-.digest .story-media{height:72px;margin:0}
 }
