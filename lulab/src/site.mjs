@@ -128,19 +128,8 @@ ${newsCarousel}
   <a class="cta" href="@join">${B('了解招生与招聘','Explore openings')} <span aria-hidden="true">↗</span></a>
  </div>
  ${membraneWave}
-</section>
-<footer class="home-foot">
- <div class="home-signature">${read('public/mark.svg')}Lu Lab</div>
- <div class="home-identity">
-  <strong>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</strong>
-  <div>${B('Biomimetic Interfaces and Membrane Engineering Group','仿生界面与膜工程课题组')}</div>
- </div>
- <div class="home-contact">
-  <a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a>
-  <span>lugang@suat-sz.edu.cn</span>
-  <a href="${profile}">${B('联系课题组','Contact Lu Lab')} ↗</a>
- </div>
-</footer>`,
+</section>`,
+
 pi:`<section>
 <div class="profile">
   <img src="gang-lu.png" width="417" height="555" alt="卢刚 · Gang Lu">
@@ -213,20 +202,13 @@ join:`<section class="join-lead" aria-labelledby="join-name">
  <strong class="address">lugang@suat-sz.edu.cn</strong>
  <button type="button" class="copy-mail" aria-label="复制邮箱 / Copy email" title="复制邮箱 / Copy email">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>
+  ${B("复制邮箱","Copy email")}
  </button>
  <span class="mail-status" role="status"></span>
 </div>
 <p>${B("请将个人简历和代表性论文（如有）合并为一份 PDF，学生申请请附成绩单。","Email your CV and selected papers, if available, in one PDF. Student applicants should include transcripts.")}</p>
 <p><strong>${B("邮件主题","Subject")}</strong> ${B("申请类别-姓名（访问学生请加注在读院校）","Position or program – Name. Visiting students should also include their university.")}</p>
-</div></section>
-<footer class="join-foot">
- ${membraneWave}
- <div class="foot-inner">
-  <div class="lab-signature">${read('public/mark.svg')}Lu Lab</div>
-  <strong>${B("仿生界面与膜工程课题组","Biomimetic Interfaces and Membrane Engineering Group")}</strong>
-  <div class="foot-contacts"><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')}</a><span>lugang@suat-sz.edu.cn</span></div>
- </div>
-</footer>`}
+</div></section>`}
 
 export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
@@ -244,10 +226,22 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 .bio p{margin:16px 0 0}.pi-email{margin-top:12px}
 .pi-divider{display:none}.pi-faculty{display:block}.pi-name strong{display:block;text-wrap:balance}.pi-name{line-height:1.55;font-size:14px}.pi-name em{display:none}.pi-name h2{font-size:26px;margin:0 0 6px}.pi-name>div{margin-top:6px}
 }
-`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}</style></head>
+`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}${read('src/footer.css')}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
-${['join','home'].includes(page)&&!preview?'':`<footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>`}
+${page!=='home'||preview?`<div class="campus-edge" aria-hidden="true"><img src="news/campus.webp" alt="" loading="lazy">${membraneWave}</div>`:''}
+<footer class="lab-footer">
+ <div class="footer-brand">${read('public/mark.svg')}Lu Lab</div>
+ <div class="footer-identity">
+  <strong>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</strong>
+  <div>${B('Biomimetic Interfaces and Membrane Engineering Group','仿生界面与膜工程课题组')}</div>
+ </div>
+ <div class="footer-contact">
+  <a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a>
+  <span>lugang@suat-sz.edu.cn</span>
+  <a href="${page==='pi'?'@join':profile}">${B('联系课题组','Contact Lu Lab')} ↗</a>
+ </div>
+</footer>
 ${['home','news'].includes(page)||preview?newsViewer:''}
 <script>${read('src/app.js')}
 ${page==='join'||preview?read('src/join.js'):''}

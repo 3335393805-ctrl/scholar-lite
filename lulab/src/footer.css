@@ -1,0 +1,38 @@
+/* Campus edge for internal pages. Home already has the full campus invitation. */
+.campus-edge{position:relative;isolation:isolate;flex:none;height:clamp(155px,13vw,248px);overflow:hidden;background:white}
+.campus-edge img{position:absolute;inset:0 0 auto auto;width:75%;height:100%;object-fit:cover;object-position:50% 55%}
+.campus-edge:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,white 25%,#ffffffeb 35%,transparent 72%),linear-gradient(white,transparent 58%)}
+.campus-edge svg{display:block;width:100%;height:clamp(92px,8vw,170px);position:absolute;bottom:-1px;z-index:2}
+[data-page="home"]:not([hidden])~.campus-edge{display:none}
+[data-page="team"] .tint{background:linear-gradient(#f7f7fc,white)}
+@media(max-width:760px){
+ .campus-edge{height:clamp(120px,33vw,180px)}
+ .campus-edge img{width:100%;object-position:center 54%}
+ .campus-edge:before{background:linear-gradient(white,transparent 64%)}
+ .campus-edge svg{height:16vw}
+}
+ .lab-footer{display:block;background:#392e79;color:white;text-align:center;padding-block:12px 66px}
+ .footer-brand{display:flex;align-items:center;justify-content:center;gap:16px;font:700 clamp(39px,3vw,54px)/1.15 Georgia,serif;letter-spacing:-.03em}
+ .footer-brand svg{width:1em;height:1em}
+ .footer-brand svg g[stroke]{stroke:white}
+ .footer-brand svg g:not([stroke]){fill:white}
+ .footer-brand svg>circle{fill:#75dace}
+ .footer-identity{margin:18px auto 26px;text-wrap:balance}
+ .footer-identity strong{font-size:clamp(24px,1.82vw,32px);line-height:1.36;letter-spacing:.04em}
+ .footer-identity div{font:normal clamp(18px,1.36vw,23px)/1.45 Georgia,"Microsoft YaHei",serif;margin-top:6px;color:#e1dcff}
+ .footer-contact{display:flex;justify-content:center;gap:24px;align-items:center;font-size:clamp(15px,1.04vw,18px);color:#f1effb}
+ .footer-contact>span{border-inline:1px solid #ffffff5c;padding-inline:24px;line-height:1.3;user-select:all}
+html[lang=en] .footer-identity strong{font-family:Georgia,serif;letter-spacing:0}
+@media(max-width:1080px){
+  .footer-contact{gap:14px;font-size:14px}
+  .footer-contact>span{padding-inline:16px}
+}
+@media(max-width:760px){
+  .lab-footer{padding-block:16px 38px}
+  .footer-brand{font-size:33px;gap:10px}
+  .footer-identity{margin:12px 0 21px}
+  .footer-identity strong{font-size:20px;letter-spacing:0}
+  .footer-identity div{font-size:16px}
+  .footer-contact{flex-direction:column;gap:7px}
+  .footer-contact>span{border:none;padding:0}
+}
