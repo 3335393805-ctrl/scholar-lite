@@ -34,7 +34,6 @@ const newsCarousel=recentNews.length?`<section class="recent" aria-labelledby="r
   <button class="recent-next" type="button" aria-label="下一条新闻 / Next news"></button>
   <div class="recent-controls">
    ${recentNews.map(({title},i)=>`<button class="recent-dot" type="button" aria-label="${i+1} / ${recentNews.length} · ${esc(title.join(' · '))}" aria-current="${i===0}"></button>`).join('')}
-   <button type="button" class="recent-play" aria-label="暂停轮播 / Pause"></button>
   </div>`:''}
  </div>
 </section>`:''

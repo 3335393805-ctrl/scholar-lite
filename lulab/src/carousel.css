@@ -27,9 +27,6 @@ html[lang=en] .recent-head h2{font:800 clamp(34px,4vw,56px)/1.2 "Arial Narrow",A
 .recent-next:before{transform:rotate(225deg)}
 .recent-dot:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
 .recent-dot[aria-current=true]:before{background:none;border:2px solid;width:8px;height:8px}
-.recent-controls .recent-play{width:40px;margin-left:6px}
-.recent-play:before{content:"";width:5px;height:13px;border-inline:3px solid}
-.recent-play.paused:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid}
 .recent-controls button:hover,.recent-prev:hover,.recent-next:hover{color:#00827e}
 .recent+.tint{background:white}
 @media(max-width:760px){
@@ -46,7 +43,6 @@ html[lang=en] .recent-head h2{font:800 clamp(34px,4vw,56px)/1.2 "Arial Narrow",A
  .recent-prev{left:3%}.recent-next{right:3%}
  .recent-prev:before,.recent-next:before{width:14px;height:14px}
  .recent-controls button{width:clamp(22px,6.6vw,30px)}
- .recent-controls .recent-play{width:30px}
 }
 @media(max-width:360px){.recent-head{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.recent-slide{transition:none}}
