@@ -1,3 +1,4 @@
+import {interfaceArt,membraneArt} from './research-art.mjs'
 import fs from 'node:fs'
 import bib from './bibtex.cjs'
 const read=f=>fs.readFileSync(f,'utf8'), json=f=>JSON.parse(read(f))
@@ -93,8 +94,53 @@ const pubPage=`<section class="pub-page">
   ${heading('科研项目','Research project')}<p>${project}</p>${link(fund,'深圳市自然科学基金面上项目 · 2026','Shenzhen Natural Science Foundation · 2026')}<p>${link(profile,'专利与荣誉 · 学院主页','Patents and honors · Faculty profile')}</p>
 </section>`
 
+const membraneWave=`<svg class="membrane" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#d9d6f2" d="M0 3C382 -17 723 137 1440 106V160H0Z"/>
+  <path fill="#aea9df" d="M0 17C483 1 795 153 1440 89V160H0Z"/>
+  <path fill="#8ccdc9" d="M0 58C584 -67 902 190 1440 69V160H0Z"/>
+  <path fill="#7064b4" d="M0 35C408 14 858 178 1440 97V160H0Z"/>
+  <path fill="#392e79" d="M0 51C430 27 853 190 1440 112V160H0Z"/>
+  <g fill="none" stroke="white" stroke-width="1.1" opacity=".68">
+   ${Array.from({length:9},(_,i)=>`<path d="M0 ${23+5*i}C440 ${1-3*i} 922 ${185+i*3} 1440 ${78+5*i}"/>`).join('')}
+  </g>
+ </svg>`
 const blocks={
-home:read('src/home.html')+`<section><div class="summary">${B("卢刚课题组隶属深圳理工大学生物医学工程学院。我们研究超分子网络在水、应力和复杂生理环境中如何重组，以及这种重组怎样影响材料的界面黏附和分子输运。","Based in the Faculty of Biomedical Engineering at Shenzhen University of Advanced Technology, Lu Lab studies how water, stress and physiological environments reshape supramolecular networks and influence adhesion and molecular transport.")}</div>${heading('研究方向','Research','research')}${two}</section>${newsCarousel}`+join,
+home:read('src/home.html')+`<section class="home-research" aria-labelledby="topics-title">
+ <div class="home-heading"><h2 id="topics-title">${B('研究方向','Research')}</h2>${link('@research','查看全部','View all')}</div>
+ <p class="overview">${B('卢刚课题组隶属深圳理工大学生物医学工程学院。我们研究超分子网络在水和外力作用下如何重组，以及这种变化如何影响界面黏附与分子输运。','Based at the Faculty of Biomedical Engineering, Shenzhen University of Advanced Technology, we study how water and mechanical forces reshape supramolecular networks and influence adhesion and molecular transport.')}</p>
+ <div class="topics">
+  <article>${interfaceArt()}
+   <h3>${B('动态超分子软物质与生物界面','Dynamic soft matter and biointerfaces')}</h3>
+   <p>${B('从分子间可逆作用出发，我们设计黏附水凝胶和功能涂层，探索如何让材料在唾液冲刷和反复咀嚼下仍能附着于牙面，用于龋齿防治。','We use reversible molecular interactions to design hydrogels and coatings for caries prevention, studying how they adhere to teeth under saliva flow and repeated chewing.')}</p>
+  </article>
+  <article>${membraneArt()}
+   <h3>${B('超分子组装膜与多维分离','Supramolecular membranes and separation')}</h3>
+   <p>${B('我们通过调节膜表面化学和纳米孔道结构，研究水、离子与溶质的选择性传输，探索血液透析、水净化和能源器件中的分离技术。','We tune surface chemistry and nanochannel structure to control the transport of water, ions and solutes in membranes for dialysis, water purification and energy devices.')}</p>
+  </article>
+ </div>
+</section>
+${newsCarousel}
+<section class="campus">
+ <img src="news/campus.webp" loading="lazy" alt="深圳理工大学校园 · SUAT campus">
+ <div class="invitation">
+  <h2>${B('加入卢刚课题组','Join Lu Lab')}</h2>
+  <p>${B('欢迎博士生、硕士生、本科生和访问学生加入。课题组长期招聘研究助理教授、博士后和研究助理。','We welcome PhD, master’s, undergraduate and visiting students. We also recruit research assistant professors, postdoctoral researchers and research assistants year-round.')}</p>
+  <a class="cta" href="@join">${B('了解招生与招聘','Explore openings')} <span aria-hidden="true">↗</span></a>
+ </div>
+ ${membraneWave}
+</section>
+<footer class="home-foot">
+ <div class="home-signature">${read('public/mark.svg')}Lu Lab</div>
+ <div class="home-identity">
+  <strong>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</strong>
+  <div>${B('Biomimetic Interfaces and Membrane Engineering Group','仿生界面与膜工程课题组')}</div>
+ </div>
+ <div class="home-contact">
+  <a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a>
+  <span>lugang@suat-sz.edu.cn</span>
+  <a href="${profile}">${B('联系课题组','Contact Lu Lab')} ↗</a>
+ </div>
+</footer>`,
 pi:`<section>
 <div class="profile">
   <img src="gang-lu.png" width="417" height="555" alt="卢刚 · Gang Lu">
@@ -174,16 +220,7 @@ join:`<section class="join-lead" aria-labelledby="join-name">
 <p><strong>${B("邮件主题","Subject")}</strong> ${B("申请类别-姓名（访问学生请加注在读院校）","Position or program – Name. Visiting students should also include their university.")}</p>
 </div></section>
 <footer class="join-foot">
- <svg class="membrane" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="#d9d6f2" d="M0 3C382 -17 723 137 1440 106V160H0Z"/>
-  <path fill="#aea9df" d="M0 17C483 1 795 153 1440 89V160H0Z"/>
-  <path fill="#8ccdc9" d="M0 58C584 -67 902 190 1440 69V160H0Z"/>
-  <path fill="#7064b4" d="M0 35C408 14 858 178 1440 97V160H0Z"/>
-  <path fill="#392e79" d="M0 51C430 27 853 190 1440 112V160H0Z"/>
-  <g fill="none" stroke="white" stroke-width="1.1" opacity=".68">
-   ${Array.from({length:9},(_,i)=>`<path d="M0 ${23+5*i}C440 ${1-3*i} 922 ${185+i*3} 1440 ${78+5*i}"/>`).join('')}
-  </g>
- </svg>
+ ${membraneWave}
  <div class="foot-inner">
   <div class="lab-signature">${read('public/mark.svg')}Lu Lab</div>
   <strong>${B("仿生界面与膜工程课题组","Biomimetic Interfaces and Membrane Engineering Group")}</strong>
@@ -207,10 +244,10 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 .bio p{margin:16px 0 0}.pi-email{margin-top:12px}
 .pi-divider{display:none}.pi-faculty{display:block}.pi-name strong{display:block;text-wrap:balance}.pi-name{line-height:1.55;font-size:14px}.pi-name em{display:none}.pi-name h2{font-size:26px;margin:0 0 6px}.pi-name>div{margin-top:6px}
 }
-`:''}${page==='join'||preview?read('src/join.css'):''}</style></head>
+`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
-${page==='join'&&!preview?'':`<footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>`}
+${['join','home'].includes(page)&&!preview?'':`<footer><div><b>Lu Lab</b>　 ${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}<br><a href="https://suat-sz.edu.cn/swyxgcxy/">${B('深圳理工大学 · 生物医学工程学院','Faculty of Biomedical Engineering · SUAT')} ↗</a></div>${page==='pi'?'<span>lugang@suat-sz.edu.cn</span>':`<a href="${profile}">${B("联系课题组","Contact Lu Lab")} ↗</a>`}</footer>`}
 ${['home','news'].includes(page)||preview?newsViewer:''}
 <script>${read('src/app.js')}
 ${page==='join'||preview?read('src/join.js'):''}
