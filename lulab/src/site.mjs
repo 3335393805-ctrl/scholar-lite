@@ -226,7 +226,7 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 .bio p{margin:16px 0 0}.pi-email{margin-top:12px}
 .pi-divider{display:none}.pi-faculty{display:block}.pi-name strong{display:block;text-wrap:balance}.pi-name{line-height:1.55;font-size:14px}.pi-name em{display:none}.pi-name h2{font-size:26px;margin:0 0 6px}.pi-name>div{margin-top:6px}
 }
-`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}${read('src/footer.css')}</style></head>
+`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}${read('src/footer.css')}${page==='home'&&!preview?read('src/views.css'):''}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
 ${page!=='home'||preview?`<div class="campus-edge" aria-hidden="true"><img src="news/campus.webp" alt="" loading="lazy">${membraneWave}</div>`:''}
@@ -241,12 +241,29 @@ ${page!=='home'||preview?`<div class="campus-edge" aria-hidden="true"><img src="
   <span>lugang@suat-sz.edu.cn</span>
   <a href="${page==='pi'?'@join':profile}">${B('联系课题组','Contact Lu Lab')} ↗</a>
  </div>
+ ${page==='home'&&!preview?`
+ <details class="home-views" hidden>
+  <summary>
+   <svg viewBox="0 0 40 24" width="38" height="23" fill="none" aria-hidden="true">
+    <path d="M1 11 Q10 4 20 11 T39 11 M1 16 Q10 9 20 16 T39 16" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+    <g fill="currentColor"><circle cx="10" cy="3" r="2"/><circle cx="30" cy="21" r="2"/><circle class="pore" cx="20" cy="5" r="2.4"/></g>
+   </svg>
+   ${B('首页累计浏览','Homepage views')} <strong></strong>${B('次','')}
+   <span class="view-arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="views-report">
+   <div class="views-title">${B('近 7 天浏览量','Views over the last 7 days')}<small>${B('北京时间','UTC+8')}</small></div>
+   <ol></ol>
+   <div class="views-since">${B('统计始于','Counting since')} <time></time></div>
+  </div>
+ </details>`:''}
 </footer>
 ${['home','news'].includes(page)||preview?newsViewer:''}
 <script>${read('src/app.js')}
 ${page==='join'||preview?read('src/join.js'):''}
 ${['home','news'].includes(page)||preview?read('src/news.js'):''}
 ${page==='home'||preview?read('src/carousel.js'):''}
-if(document.querySelector('canvas')){${read('src/motion.js')}}</script></body></html>`
+if(document.querySelector('canvas')){${read('src/motion.js')}}
+${page==='home'&&!preview?read('src/views.js'):''}</script></body></html>`
 return html.replace(/href="@([a-z]+)"/g,(_,id)=>'href="'+(preview?'#'+id:id==='home'?'/':'/'+id+'/')+'"').replace(/src="([^"]+)"/g,(_,file)=>'src="'+(preview?'data:image/'+(file.endsWith('webp')?'webp':file.endsWith('png')?'png':'jpeg')+';base64,'+fs.readFileSync('public/'+file).toString('base64'):'/'+file)+'"')
 }
