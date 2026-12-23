@@ -1,13 +1,13 @@
 /* Homepage statistics, below the contact row */
 .lab-footer:has(.home-views:not([hidden])){padding-bottom:32px}
 .home-views{margin:18px auto 0;font-variant-numeric:tabular-nums;color:#ded9fa}
-.home-views summary{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;max-width:100%;min-height:44px;margin:auto;cursor:pointer;list-style:none;line-height:1.3;font-size:14px;letter-spacing:.03em}
+.home-views summary{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;min-height:50px;margin:auto;cursor:pointer;list-style:none;line-height:1.3;font-size:18px;letter-spacing:.03em}
 .home-views summary::-webkit-details-marker{display:none}
 .home-views summary:focus-visible{outline:2px solid #88e1d8;outline-offset:4px}
 .home-views summary:is(:hover,:focus-visible),.home-views[open] summary{color:white}
-.home-views svg{color:#89e4da;margin-right:6px}
-.home-views strong{font:bold 20px/1.2 Arial,sans-serif;color:#99f0e2;letter-spacing:.025em;margin-left:3px}
-.view-arrow{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 4px 0 8px}
+.home-views svg{width:48px;height:auto;aspect-ratio:40/24;color:#89e4da;margin-right:6px}
+.home-views strong{font:bold 26px/1.2 Arial,sans-serif;color:#99f0e2;letter-spacing:.025em;margin-left:3px}
+.view-arrow{width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 4px 0 8px}
 .home-views[open] .view-arrow{transform:translateY(2px) rotate(225deg)}
 @media(prefers-reduced-motion:no-preference){
  .home-views .pore,.view-arrow{transition:transform .45s ease}
@@ -24,12 +24,17 @@
 @media(max-width:760px){
  .lab-footer:has(.home-views:not([hidden])){padding-bottom:22px}
  .home-views{margin-top:10px}
- .home-views summary{font-size:13px}
- .home-views strong{font-size:18px}
+ .home-views summary{font-size:16px;gap:5px;min-height:46px}
+ .home-views svg{width:41px;margin-right:3px}
+ .view-arrow{width:8px;height:8px;margin-left:5px}
+ .home-views strong{font-size:22px}
  .views-report ol{font-size:clamp(10px,3vw,12px)}
 }
 .views-report time{font:inherit;letter-spacing:normal;white-space:nowrap;color:inherit}
 @media(max-width:360px){
+ .home-views summary{font-size:15px;gap:4px;letter-spacing:normal}
+ .home-views svg{width:36px}
+ .home-views strong{font-size:21px}
  .views-title,.lab-footer .footer-contact{font-size:13px}
  .views-title small{font-size:11px}
 }
