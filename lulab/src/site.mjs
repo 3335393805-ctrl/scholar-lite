@@ -105,6 +105,24 @@ const membraneWave=`<svg class="membrane" viewBox="0 0 1440 160" preserveAspectR
    ${Array.from({length:9},(_,i)=>`<path d="M0 ${23+5*i}C440 ${1-3*i} 922 ${185+i*3} 1440 ${78+5*i}"/>`).join('')}
   </g>
  </svg>`
+const members=json('team.json')
+function memberSection(group,zh,en){
+ const people=members.filter(m=>m.group===group)
+ if(!people.length)return ''
+ return `<section class="member-group" aria-labelledby="${group}">
+  <h2 id="${group}">${B(zh,en)}</h2>
+  <div class="member-grid">
+   ${people.map(m=>`<article class="member">
+    <img src="${esc(m.photo)}" alt="${esc(m.name.join(' · '))}" width="210" height="262" decoding="async">
+    <h3>${T(m.name)}</h3>
+    ${m.role?`<p class="member-role">${T(m.role)}</p>`:''}
+    ${m.school?`<p class="member-school">${T(m.school)}</p>`:''}
+    <p class="member-year">${B(esc(m.year)+' 年加入','Since '+esc(m.year))}</p>
+   </article>`).join('')}
+  </div>
+ </section>`
+}
+
 const blocks={
 home:read('src/home.html')+`<section class="home-research" aria-labelledby="topics-title">
  <div class="home-heading"><h2 id="topics-title">${B('研究方向','Research')}</h2>${link('@research','查看全部','View all')}</div>
@@ -147,7 +165,7 @@ pi:`<section>
   </div>
 </div>
 ${heading('代表论文','Selected papers','publications')}${papers(selectedPapers,true)}</section>`,
-team:`<section><em>LU LAB</em><h2>${B('仿生界面与膜工程课题组','Biomimetic Interfaces and Membrane Engineering Group')}</h2>${link('@pi','课题组负责人 · 卢刚','Group leader · Gang Lu')}<div class="cols">${json('team.json').map(m=>`<article>${m.photo?'<img class="avatar" alt="" src="'+esc(m.photo)+'">':''}<h3>${T(m.name)}</h3>${T(m.role)}<p>${T(m.research)}</p></article>`).join('')}</div></section>`+join,
+team:memberSection('postdocs','博士后','Postdoctoral Fellows')+memberSection('students','学生','Students')+join,
 research:`<section>${two}<div class="cols"><article><h3>${B('口腔环境中的黏附与自修复','Adhesion and self-repair in the mouth')}</h3><p>${B('通过调节可逆交联点的数量和寿命，研究水凝胶对组织形变的适应性。评价材料在湿态下的黏附、自愈合与主动抗菌性能，同时考察降解产物的安全性及免疫反应。','We vary the density and lifetime of reversible crosslinks to study how gels follow tissue deformation. We examine wet adhesion, self-healing and antibacterial activity alongside degradation safety and immune response.')}</p>${link('https://doi.org/10.1126/sciadv.aea3097','延伸阅读 · 限域水合与水下黏附','Read about confined hydration')}</article><article><h3>${B('从医疗分离到水与能源','From medical devices to water and energy')}</h3><p>${B('面向血液透析与体外膜肺氧合（ECMO），研究膜与血液接触时的抗污染和传质性能。面向水净化、环境修复与能源转换，研究亚纳米通道如何筛分溶质并调控离子传导。','We study fouling and mass transfer in membranes for hemodialysis and extracorporeal membrane oxygenation (ECMO). We also investigate solute sieving and ion transport in subnanometer channels for water treatment, remediation and energy conversion.')}</p>${link('https://doi.org/10.1038/s41467-025-61352-6','延伸阅读 · 反渗透脱盐膜','Read about reverse osmosis')}</article></div></section>`,
 publications:pubPage,
 news:`<section class="news-page">${stories()}</section>`,
@@ -213,7 +231,7 @@ join:`<section class="join-lead" aria-labelledby="join-name">
 
 export function render(page,preview=false){
 const nav=pages.map(([id,z,e])=>`<a data-id="${id}" href="@${id}" ${id===page?'aria-current="page"':''}>${B(z,e)}</a>`).join('')
-const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'||id==='join'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1></div>'}${blocks[id]}</div>`).join('')
+const body=pages.filter(([id])=>preview||page===id).map(([id,z,e])=>`<div data-page="${id}" data-zh="${z}" data-en="${e}" ${page===id?'':'hidden'}>${id==='home'||id==='join'?'':'<div class="title"><em>LU LAB　 /　 '+e.toUpperCase()+'</em><h1>'+B(z,e)+'</h1>'+(id==='team'?'<a class="link team-pi" href="@pi">'+B('课题组负责人 · 卢刚','Group Leader · Gang Lu')+' ↗</a>':'')+'</div>'}${blocks[id]}</div>`).join('')
 const mark=read('public/mark.svg')
 const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${pages.find(r=>r[0]===page)[1]} · 卢刚课题组 | Lu Lab</title><meta name="description" content="深圳理工大学生物医学工程学院卢刚课题组，研究动态超分子软物质、生物界面与功能分离膜。"><link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}"><style>${read('src/style.css')}${['home','news'].includes(page)||preview?read('src/news.css'):''}${page==='home'||preview?read('src/carousel.css'):''}${page==='publications'||preview?read('src/publications.css'):''}${page==='pi'||preview?`
 .profile img{height:auto}
@@ -227,7 +245,7 @@ const html=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta nam
 .bio p{margin:16px 0 0}.pi-email{margin-top:12px}
 .pi-divider{display:none}.pi-faculty{display:block}.pi-name strong{display:block;text-wrap:balance}.pi-name{line-height:1.55;font-size:14px}.pi-name em{display:none}.pi-name h2{font-size:26px;margin:0 0 6px}.pi-name>div{margin-top:6px}
 }
-`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}${read('src/footer.css')}${page==='home'&&!preview?read('src/views.css'):''}</style></head>
+`:''}${page==='join'||preview?read('src/join.css'):''}${page==='home'||preview?read('src/home.css'):''}${page==='team'||preview?read('src/team.css'):''}${read('src/footer.css')}${page==='home'&&!preview?read('src/views.css'):''}</style></head>
 <body><header><a class="brand" href="@home">${mark}Lu Lab<small>${B('深圳理工大学<br>生物医学工程学院','SUAT<br>Biomedical Engineering')}</small></a><nav id="nav">${nav}</nav><button id="lang">${B('EN','中文')}</button><button id="menu" aria-controls="nav" aria-label="菜单 Menu" aria-expanded="false">☰</button></header>
 ${body}
 ${page!=='home'||preview?`<div class="campus-edge" aria-hidden="true"><img src="news/campus.webp" alt="" loading="lazy">${membraneWave}</div>`:''}

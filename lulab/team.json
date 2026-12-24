@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "group": "postdocs",
+    "name": [
+      "罗宇泽",
+      "Yuze Luo"
+    ],
+    "photo": "members/yuze-luo.webp",
+    "year": 2026
+  },
+  {
+    "group": "students",
+    "name": [
+      "杜心雨",
+      "Xinyu Du"
+    ],
+    "photo": "members/xinyu-du.webp",
+    "role": [
+      "博士研究生",
+      "PhD Student"
+    ],
+    "school": [
+      "东南大学",
+      "Southeast University"
+    ],
+    "year": 2026
+  },
+  {
+    "group": "students",
+    "name": [
+      "郭泽阳",
+      "Zeyang Guo"
+    ],
+    "photo": "members/zeyang-guo.webp",
+    "role": [
+      "硕士研究生",
+      "Master’s Student"
+    ],
+    "school": [
+      "南方科技大学",
+      "Southern University of Science and Technology"
+    ],
+    "year": 2026
+  },
+  {
+    "group": "students",
+    "name": [
+      "梁鑫翔",
+      "Xinxiang Liang"
+    ],
+    "photo": "members/xinxiang-liang.webp",
+    "role": [
+      "硕士研究生",
+      "Master’s Student"
+    ],
+    "school": [
+      "中山大学",
+      "Sun Yat-sen University"
+    ],
+    "year": 2026
+  }
+]
