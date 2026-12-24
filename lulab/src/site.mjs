@@ -2,7 +2,8 @@ import {interfaceArt,membraneArt} from './research-art.mjs'
 import fs from 'node:fs'
 import bib from './bibtex.cjs'
 const read=f=>fs.readFileSync(f,'utf8'), json=f=>JSON.parse(read(f))
-export const pages=[['home','首页','Home'],['pi','导师介绍','PI'],['team','团队成员','Team'],['research','研究方向','Research'],['publications','科研成果','Publications'],['news','新闻动态','News'],['gallery','课题组生活','Gallery'],['join','加入我们','Join Us']]
+// Restore ['gallery','课题组生活','Gallery'] before Join Us to re-enable the archived section.
+export const pages=[['home','首页','Home'],['pi','导师介绍','PI'],['team','团队成员','Team'],['research','研究方向','Research'],['publications','科研成果','Publications'],['news','新闻动态','News'],['join','加入我们','Join Us']]
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const B=(z,e)=>`<span lang="zh">${z}</span><span lang="en">${e}</span>`
 const T=pair=>B(...pair.map(esc)), profile='https://suat-sz.edu.cn/swyxgcxy/info/1052/1259.htm',fund='https://suat-sz.edu.cn/swyxgcxy/info/1023/1360.htm'
