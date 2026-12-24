@@ -1,33 +1,41 @@
-[data-page="team"] .title{position:relative}
-.team-pi{position:absolute;right:var(--edge);bottom:58px}
-.member-group{padding-block:40px 46px;text-align:center}
-.member-group+.member-group{background:linear-gradient(#f7f8fc,#fff 80%);padding-block:44px 64px}
-.member-group h2{color:#392e79;font-size:clamp(26px,2.1vw,32px);margin:0 0 28px;letter-spacing:.045em}
+[data-page="team"] .title{padding-block:23px}
+[data-page="team"] .title h1{margin:4px 0 0}
+.member-group{padding-block:34px 0}
+.member-group + .member-group{padding-block:36px 50px}
+.member-group h2{display:flex;align-items:center;gap:20px;font-size:26px;color:#392e73;letter-spacing:.04em;margin:0 0 23px}
+.member-group h2::after{content:"";height:1px;flex:1;background:#d7d5e4}
 html[lang=en] .member-group h2{font-family:Georgia,serif;letter-spacing:0}
-.member-grid{max-width:1060px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
-.member{display:flex;flex-direction:column;align-items:center}
-.member:only-child{grid-column:1/-1}
-.member img{display:block;width:clamp(164px,15vw,210px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;margin:0 auto;border-radius:41% / 33%;outline:1px solid #302b6117;outline-offset:-1px;background:#fff}
+.member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5%}
+.member{display:grid;grid-template-columns:clamp(120px,12vw,164px) minmax(0,1fr);align-items:center;gap:clamp(18px,2vw,30px)}
+.member img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:4px;outline:1px solid #2320441a;outline-offset:-1px}
 .member img[src$="yuze-luo.webp"]{object-position:center top}
-.member img[src$="zeyang-guo.webp"]{object-position:center 55%}
-.member h3{margin:17px 0 6px;font-size:clamp(21px,1.6vw,24px);letter-spacing:.05em}
+.member img[src$="zeyang-guo.webp"]{object-position:center 48%}
+.member img[src$="undergraduate-2026.webp"]{object-position:71% center}
+.member h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 13px;font-size:clamp(22px,1.7vw,26px);margin:0 0 12px;letter-spacing:.04em}
+.member h3 small{font:normal 18px/1.3 Georgia,serif;letter-spacing:0;color:#636079}
 html[lang=en] .member h3{font-family:Georgia,serif;letter-spacing:0}
-.member p{margin:0 auto;line-height:1.65;font-size:16px;text-wrap:balance}
+html[lang=en] .member h3 small{display:none}
+.member p{font-size:17px;line-height:1.55;margin:4px 0;text-wrap:pretty}
 .member .member-role{color:#116d71;font-weight:600}
-.member .member-year{margin-top:auto;padding-top:5px;font-size:15px;color:#66647b;font-variant-numeric:tabular-nums}
-@media(max-width:760px){
- .team-pi{bottom:49px;font-size:14px}
- .member-group,.member-group+.member-group{padding-block:32px 38px}
- .member-grid{gap:34px 12px}
- .member-group h2{margin-bottom:21px}
- .member img{width:min(24vw,156px)}
- .member h3{font-size:20px;margin-top:14px}
- .member p,.member .member-year{font-size:14px}
+.member .member-year,.member .link{font-size:15px;margin:10px 0 0}
+.member .member-year{color:#68647b}
+.member .link{display:inline-block;line-height:1.5}
+[data-page="team"] .tint{padding-block:32px}
+[data-page="team"] .tint h2{margin:0;font-size:25px}
+[data-page="team"] .tint p{margin:8px 0}
+@media(max-width:1000px){
+ .member-grid{column-gap:4%}
+ .member{gap:15px;grid-template-columns:clamp(104px,13vw,128px) minmax(0,1fr)}
+ .member h3{margin-bottom:6px;font-size:21px;column-gap:8px}
+ .member h3 small{font-size:16px}
+ .member p{font-size:15px;line-height:1.45}
+ .member .member-year,.member .link{font-size:14px;margin-top:6px}
 }
-@media(max-width:600px){
- .team-pi{position:static;display:inline-block;margin-top:3px}
- .member-grid{grid-template-columns:1fr}
- .member img{width:clamp(148px,43vw,182px)}
- .member p{font-size:16px}
- .member .member-year{font-size:15px}
+@media(max-width:760px){
+ [data-page="team"] .title{padding-block:18px}
+ .member-grid{grid-template-columns:1fr;row-gap:22px}
+ .member-group,.member-group + .member-group{padding-block:26px 0}
+ .member-group + .member-group{padding-bottom:32px}
+ .member-group h2{font-size:22px;gap:14px;margin-bottom:17px}
+ .member{grid-template-columns:clamp(94px,29vw,140px) minmax(0,1fr);gap:clamp(14px,4.6vw,24px)}
 }

@@ -1,12 +1,37 @@
 [
   {
-    "group": "postdocs",
+    "group": "researchers",
+    "name": [
+      "卢刚",
+      "Gang Lu"
+    ],
+    "photo": "gang-lu.png",
+    "role": [
+      "课题组负责人 · 博士生导师",
+      "Principal Investigator · PhD Supervisor"
+    ],
+    "school": [
+      "深圳理工大学生物医学工程学院",
+      "Faculty of Biomedical Engineering, SUAT"
+    ],
+    "profile": true
+  },
+  {
+    "group": "researchers",
     "name": [
       "罗宇泽",
       "Yuze Luo"
     ],
     "photo": "members/yuze-luo.webp",
-    "year": 2026
+    "year": 2026,
+    "role": [
+      "博士后",
+      "Postdoctoral Fellow"
+    ],
+    "school": [
+      "深圳理工大学",
+      "Shenzhen University of Advanced Technology"
+    ]
   },
   {
     "group": "students",
@@ -58,5 +83,22 @@
       "Sun Yat-sen University"
     ],
     "year": 2026
+  },
+  {
+    "group": "students",
+    "photo": "members/undergraduate-2026.webp",
+    "role": [
+      "本科生",
+      "Undergraduate Student"
+    ],
+    "school": [
+      "深圳理工大学",
+      "Shenzhen University of Advanced Technology"
+    ],
+    "year": 2026,
+    "name": [
+      "朱晓辉",
+      "Xiaohui Zhu"
+    ]
   }
 ]
