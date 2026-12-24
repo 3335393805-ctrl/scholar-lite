@@ -10,6 +10,15 @@ const scripts = new Set()
 for(const [id] of pages){
   const html=render(id)
   if(!html.includes('Lu Lab')||!html.includes('</html>')||html.includes('Scholar-Lite Lab'))throw Error(id)
+  if(id==='team'){
+    const roster=JSON.parse(fs.readFileSync('team.json','utf8'))
+    for(const {photo} of roster){
+      if(!photo || !html.includes('src="/'+photo+'"')) throw Error('Missing portrait on team page: '+photo)
+      const file=fs.statSync(out+photo,{throwIfNoEntry:false})
+      if(!file?.isFile() || !file.size) throw Error('Missing published portrait: '+photo)
+    }
+    console.log('Team portraits verified: '+roster.length)
+  }
   for(const base of ['', 'lu-lab/']){
     const folder=out+base+(id==='home'?'':id+'/')
     fs.mkdirSync(folder,{recursive:true})
